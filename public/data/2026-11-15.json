@@ -1,7 +1,7 @@
 {
   "date": "2026-11-15",
   "updatedAt": "2026-11-29T13:29:07.388Z",
-  "checkedAt": "2026-11-29T13:29:07.388Z",
+  "checkedAt": "2026-11-29T22:43:44.286Z",
   "channels": [
     {
       "id": "rthk-31",
@@ -5992,26 +5992,26 @@
     },
     "HOY": {
       "complete": true,
-      "refreshed": true,
+      "refreshed": false,
       "error": null,
       "channels": {
         "hoy-76": {
           "count": 21,
           "complete": true,
           "lastSuccessAt": "2026-11-29T13:29:07.388Z",
-          "refreshed": true
+          "refreshed": false
         },
         "hoy-77": {
           "count": 38,
           "complete": true,
           "lastSuccessAt": "2026-11-29T13:29:07.388Z",
-          "refreshed": true
+          "refreshed": false
         },
         "hoy-78": {
           "count": 52,
           "complete": true,
           "lastSuccessAt": "2026-11-29T13:29:07.388Z",
-          "refreshed": true
+          "refreshed": false
         }
       }
     },
