@@ -1,7 +1,7 @@
 {
   "date": "2026-12-14",
-  "updatedAt": "2026-12-04T01:10:15.840Z",
-  "checkedAt": "2026-12-04T01:10:15.840Z",
+  "updatedAt": "2026-12-04T13:55:22.663Z",
+  "checkedAt": "2026-12-04T13:55:22.663Z",
   "channels": [
     {
       "id": "rthk-31",
@@ -118,14 +118,14 @@
   ],
   "programmes": [
     {
-      "id": "rthk-33-1797175200000",
+      "id": "rthk-33-1797175320000",
       "channelId": "rthk-33",
-      "title": "電視劇",
-      "start": "2026-12-13T23:20:00+08:00",
-      "end": "2026-12-14T00:07:00+08:00",
+      "title": "南來北往 39",
+      "start": "2026-12-13T23:22:00+08:00",
+      "end": "2026-12-14T00:08:00+08:00",
       "description": "",
       "source": "港台",
-      "fetchedAt": "2026-12-04T01:10:15.840Z"
+      "fetchedAt": "2026-12-04T13:55:22.663Z"
     }
   ],
   "sourceStatus": {
@@ -205,7 +205,7 @@
         "rthk-33": {
           "count": 1,
           "complete": false,
-          "lastSuccessAt": "2026-12-04T01:10:15.840Z",
+          "lastSuccessAt": "2026-12-04T13:55:22.663Z",
           "refreshed": true
         },
         "rthk-34": {
