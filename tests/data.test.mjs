@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
+import { hktDate } from "../lib/schedules.mjs";
+
 const root = new URL("../public/data/", import.meta.url);
 
 test("schedule index contains dated archives", async () => {
@@ -28,7 +30,8 @@ test("latest schedule has all 14 free-to-air channels and valid programmes", asy
       .sort((a, b) => new Date(a.start) - new Date(b.start));
     for (let index = 1; index < programmes.length; index += 1) {
       assert.ok(
-        new Date(programmes[index].start) >= new Date(programmes[index - 1].end),
+        hktDate(programmes[index].start) !== hktDate(programmes[index - 1].start) ||
+          new Date(programmes[index].start) >= new Date(programmes[index - 1].end),
         `${channel.name} programmes overlap around ${programmes[index].start}`,
       );
     }

@@ -1,0 +1,4 @@
+<ProgramGuide><Channel>
+  <EpgItem><EpgStartDateTime>2026-12-08 23:00:00</EpgStartDateTime><EpgEndDateTime>2026-12-09 00:30:00</EpgEndDateTime><ProgramInfo><ProgramTitle>晚間新聞</ProgramTitle></ProgramInfo></EpgItem>
+  <EpgItem><EpgStartDateTime>2026-12-09 00:30:00</EpgStartDateTime><EpgEndDateTime>2026-12-09 00:30:00</EpgEndDateTime><ProgramInfo><ProgramTitle>無效時段</ProgramTitle></ProgramInfo></EpgItem>
+</Channel></ProgramGuide>

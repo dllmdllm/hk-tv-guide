@@ -28,7 +28,7 @@ type Programme = {
 
 type DaySchedule = {
   date: string;
-  updatedAt: string;
+  updatedAt: string | null;
   channels: Channel[];
   programmes: Programme[];
   sourceStatus?: Record<string, boolean | { complete: boolean; refreshed: boolean; error: string | null; channels: Record<string, { lastSuccessAt: string | null }> }>;
@@ -56,10 +56,10 @@ function hktDate(date = new Date()) {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Hong_Kong", year: "numeric", month: "2-digit", day: "2-digit" }).format(date);
 }
 
-function displayDate(date: string) {
+function displayDate(date: string, today: string) {
   const value = new Date(`${date}T12:00:00+08:00`);
   const label = new Intl.DateTimeFormat("zh-HK", { timeZone: "Asia/Hong_Kong", month: "long", day: "numeric", weekday: "long" }).format(value);
-  return date === hktDate() ? `今日 · ${label}` : label;
+  return date === today ? `今日 · ${label}` : label;
 }
 
 function dayShort(date: string) {
@@ -102,13 +102,15 @@ function isPast(programme: Programme, selectedDate: string, now: number) {
   return selectedDate === hktDate() && new Date(programme.end).getTime() <= now;
 }
 
-export function TvGuide() {
+export function TvGuide({ initialDate }: { initialDate: string }) {
   const [index, setIndex] = useState<ScheduleIndex | null>(null);
-  const [selectedDate, setSelectedDate] = useState(hktDate());
+  const [selectedDate, setSelectedDate] = useState(initialDate);
   const [schedule, setSchedule] = useState<DaySchedule | null>(null);
   const [query, setQuery] = useState("");
   const [loadError, setLoadError] = useState({ date: "", message: "" });
   const [now, setNow] = useState(0);
+  const today = now ? hktDate(new Date(now)) : initialDate;
+  const lastToday = useRef(initialDate);
   const [columnCount, setColumnCount] = useState(4);
   const [selectedChannelIds, setSelectedChannelIds] = useState(priorityChannelIds);
   const [measuredHeights, setMeasuredHeights] = useState<Record<string, number>>({});
@@ -131,10 +133,21 @@ export function TvGuide() {
   }, []);
 
   useEffect(() => {
-    const update = () => setNow(Date.now());
+    const update = () => {
+      const clock = Date.now();
+      const date = hktDate(new Date(clock));
+      if (date !== lastToday.current) {
+        const previous = lastToday.current;
+        lastToday.current = date;
+        setSelectedDate(selected => selected === previous ? date : selected);
+        setRetry(value => value + 1);
+      }
+      setNow(clock);
+    };
     update();
     const timer = window.setInterval(update, 30_000);
-    return () => window.clearInterval(timer);
+    window.addEventListener("focus", update);
+    return () => { window.clearInterval(timer); window.removeEventListener("focus", update); };
   }, []);
 
   useEffect(() => {
@@ -339,7 +352,7 @@ export function TvGuide() {
       {indexError && <p className="data-warning" role="status">{indexError} <button onClick={() => setRetry(value => value + 1)}>重試</button></p>}
       <section className="date-panel" aria-label="選擇日期">
         <button className="icon-button" onClick={() => moveDate(-1)} disabled={currentIndex <= 0} aria-label="前一日"><CaretLeft size={20} weight="bold" /></button>
-        <div className="date-title"><span>{selectedDate}</span><strong>{displayDate(selectedDate)}</strong></div>
+        <div className="date-title"><span>{selectedDate}</span><strong>{displayDate(selectedDate, today)}</strong></div>
         <button className="icon-button" onClick={() => moveDate(1)} disabled={currentIndex < 0 || currentIndex >= dates.length - 1} aria-label="後一日"><CaretRight size={20} weight="bold" /></button>
         <button className="today-button" onClick={() => dates.includes(hktDate()) && setSelectedDate(hktDate())}><CalendarBlank size={18} weight="bold" />返今日</button>
         <label className="date-input-wrap"><CalendarBlank size={17} /><input className="date-input" type="date" value={selectedDate} min={dates[0]} max={dates.at(-1)} onChange={(event) => setSelectedDate(event.target.value)} aria-label="揀日期" /></label>
@@ -438,7 +451,7 @@ export function TvGuide() {
         )}
       </section>
 
-      <footer><p>節目如有更改，以電視台最後公布為準。</p><p>資料來自各電視台公開節目表 · 檔案更新於 {schedule ? new Intl.DateTimeFormat("zh-HK", { timeZone: "Asia/Hong_Kong", dateStyle: "medium", timeStyle: "short" }).format(new Date(schedule.updatedAt)) : "—"}</p></footer>
+      <footer><p>節目如有更改，以電視台最後公布為準。</p><p>資料來自各電視台公開節目表 · 最舊來源更新於 {schedule?.updatedAt ? new Intl.DateTimeFormat("zh-HK", { timeZone: "Asia/Hong_Kong", dateStyle: "medium", timeStyle: "short" }).format(new Date(schedule.updatedAt)) : "—"}</p></footer>
     </main>
   );
 }

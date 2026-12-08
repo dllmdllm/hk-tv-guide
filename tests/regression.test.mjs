@@ -28,7 +28,9 @@ test('new source interval replaces canceled programmes without deleting older da
   const merged=mergeSchedules([archive],{ViuTV:{items:[fresh]}},channels,now);
   assert.equal(merged[0].programmes.length,1);
   assert.equal(merged[0].programmes[0].title,'Revised');
-  assert.throws(()=>mergeSchedules([archive],{TVB:{items:[{...fresh,channelId:'invalid'}]}},channels,now));
+  const filtered = mergeSchedules([archive], {TVB:{items:[{...fresh,channelId:'invalid'}]}}, channels, now, () => {});
+  assert.equal(filtered[0].programmes[0].id, old.id);
+  assert.match(filtered[0].sourceStatus.TVB.error, /invalid/);
 });
 test('validation rejects overlap and duplicates before publication',()=>{
   assert.throws(()=>validateSchedules([{...archive,programmes:[old,old]}]));
