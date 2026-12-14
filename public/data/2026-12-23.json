@@ -1,0 +1,2735 @@
+{
+  "date": "2026-12-23",
+  "updatedAt": null,
+  "checkedAt": "2026-12-14T03:49:43.263Z",
+  "channels": [
+    {
+      "id": "rthk-31",
+      "number": 31,
+      "name": "港台電視 31",
+      "operator": "港台",
+      "accent": "#31c48d",
+      "sourceUrl": "https://www.rthk.hk/timetable/tv31"
+    },
+    {
+      "id": "rthk-32",
+      "number": 32,
+      "name": "港台電視 32",
+      "operator": "港台",
+      "accent": "#31c48d",
+      "sourceUrl": "https://www.rthk.hk/timetable/tv32"
+    },
+    {
+      "id": "rthk-33",
+      "number": 33,
+      "name": "港台電視 33",
+      "operator": "港台",
+      "accent": "#31c48d",
+      "sourceUrl": "https://www.rthk.hk/timetable/tv33"
+    },
+    {
+      "id": "rthk-34",
+      "number": 34,
+      "name": "港台電視 34",
+      "operator": "港台",
+      "accent": "#31c48d",
+      "sourceUrl": "https://www.rthk.hk/timetable/tv34"
+    },
+    {
+      "id": "rthk-35",
+      "number": 35,
+      "name": "港台電視 35",
+      "operator": "港台",
+      "accent": "#31c48d",
+      "sourceUrl": "https://www.rthk.hk/timetable/tv35"
+    },
+    {
+      "id": "hoy-76",
+      "number": 76,
+      "name": "HOY 76",
+      "operator": "HOY",
+      "accent": "#ff9f43",
+      "sourceUrl": "https://hoy.tv/live"
+    },
+    {
+      "id": "hoy-77",
+      "number": 77,
+      "name": "HOY 77",
+      "operator": "HOY",
+      "accent": "#ff9f43",
+      "sourceUrl": "https://hoy.tv/live"
+    },
+    {
+      "id": "hoy-78",
+      "number": 78,
+      "name": "HOY 78",
+      "operator": "HOY",
+      "accent": "#ff9f43",
+      "sourceUrl": "https://hoy.tv/live"
+    },
+    {
+      "id": "tvb-81",
+      "number": 81,
+      "name": "翡翠台",
+      "operator": "TVB",
+      "accent": "#36a3ff",
+      "sourceUrl": "https://programme.tvb.com/"
+    },
+    {
+      "id": "tvb-82",
+      "number": 82,
+      "name": "TVB Plus",
+      "operator": "TVB",
+      "accent": "#36a3ff",
+      "sourceUrl": "https://programme.tvb.com/"
+    },
+    {
+      "id": "tvb-83",
+      "number": 83,
+      "name": "無綫新聞台",
+      "operator": "TVB",
+      "accent": "#36a3ff",
+      "sourceUrl": "https://programme.tvb.com/"
+    },
+    {
+      "id": "tvb-84",
+      "number": 84,
+      "name": "明珠台",
+      "operator": "TVB",
+      "accent": "#36a3ff",
+      "sourceUrl": "https://programme.tvb.com/"
+    },
+    {
+      "id": "viu-96",
+      "number": 96,
+      "name": "ViuTVsix",
+      "operator": "ViuTV",
+      "accent": "#ffd84d",
+      "sourceUrl": "https://viu.tv/epg"
+    },
+    {
+      "id": "viu-99",
+      "number": 99,
+      "name": "ViuTV",
+      "operator": "ViuTV",
+      "accent": "#ffd84d",
+      "sourceUrl": "https://viu.tv/epg"
+    }
+  ],
+  "programmes": [
+    {
+      "id": "rthk-33-1797952740000",
+      "channelId": "rthk-33",
+      "title": "電視劇",
+      "start": "2026-12-22T23:19:00+08:00",
+      "end": "2026-12-23T00:07:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1797955200000",
+      "channelId": "rthk-31",
+      "title": "灣區全媒睇",
+      "start": "2026-12-23T00:00:00+08:00",
+      "end": "2026-12-23T00:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1797955200000",
+      "channelId": "rthk-32",
+      "title": "時事脈動",
+      "start": "2026-12-23T00:00:00+08:00",
+      "end": "2026-12-23T00:10:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1797955200000",
+      "channelId": "rthk-34",
+      "title": "傳承（智慧篇）3",
+      "start": "2026-12-23T00:00:00+08:00",
+      "end": "2026-12-23T00:56:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1797955200000",
+      "channelId": "rthk-35",
+      "title": "Global Business",
+      "start": "2026-12-23T00:00:00+08:00",
+      "end": "2026-12-23T01:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-33-1797955620000",
+      "channelId": "rthk-33",
+      "title": "中華民族",
+      "start": "2026-12-23T00:07:00+08:00",
+      "end": "2026-12-23T00:37:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1797955800000",
+      "channelId": "rthk-32",
+      "title": "香港故事 - 聲音導航 (英文版)",
+      "start": "2026-12-23T00:10:00+08:00",
+      "end": "2026-12-23T00:35:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1797957000000",
+      "channelId": "rthk-31",
+      "title": "港式留學",
+      "start": "2026-12-23T00:30:00+08:00",
+      "end": "2026-12-23T01:00:00+08:00",
+      "description": "科研．山海經",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1797957300000",
+      "channelId": "rthk-32",
+      "title": "領遊香港 2",
+      "start": "2026-12-23T00:35:00+08:00",
+      "end": "2026-12-23T01:00:00+08:00",
+      "description": "第九集 - 捷克",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-33-1797957420000",
+      "channelId": "rthk-33",
+      "title": "動物世界",
+      "start": "2026-12-23T00:37:00+08:00",
+      "end": "2026-12-23T01:07:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1797958560000",
+      "channelId": "rthk-34",
+      "title": "頻道導視(英)",
+      "start": "2026-12-23T00:56:00+08:00",
+      "end": "2026-12-23T01:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1797958800000",
+      "channelId": "rthk-31",
+      "title": "如果奔跑是我的人生",
+      "start": "2026-12-23T01:00:00+08:00",
+      "end": "2026-12-23T02:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1797958800000",
+      "channelId": "rthk-32",
+      "title": "縱橫天下事",
+      "start": "2026-12-23T01:00:00+08:00",
+      "end": "2026-12-23T01:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1797958800000",
+      "channelId": "rthk-34",
+      "title": "尋古中國·叩問三星堆1",
+      "start": "2026-12-23T01:00:00+08:00",
+      "end": "2026-12-23T01:27:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1797958800000",
+      "channelId": "rthk-35",
+      "title": "Africa Live",
+      "start": "2026-12-23T01:00:00+08:00",
+      "end": "2026-12-23T02:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-33-1797959220000",
+      "channelId": "rthk-33",
+      "title": "人口",
+      "start": "2026-12-23T01:07:00+08:00",
+      "end": "2026-12-23T01:27:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-33-1797960420000",
+      "channelId": "rthk-33",
+      "title": "電視劇",
+      "start": "2026-12-23T01:27:00+08:00",
+      "end": "2026-12-23T02:13:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1797960420000",
+      "channelId": "rthk-34",
+      "title": "頻道導視(英)",
+      "start": "2026-12-23T01:27:00+08:00",
+      "end": "2026-12-23T01:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1797960600000",
+      "channelId": "rthk-32",
+      "title": "凝聚香港",
+      "start": "2026-12-23T01:30:00+08:00",
+      "end": "2026-12-23T02:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1797960600000",
+      "channelId": "rthk-34",
+      "title": "鄉間一年8",
+      "start": "2026-12-23T01:30:00+08:00",
+      "end": "2026-12-23T01:57:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1797962220000",
+      "channelId": "rthk-34",
+      "title": "頻道導視(英)",
+      "start": "2026-12-23T01:57:00+08:00",
+      "end": "2026-12-23T02:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1797962400000",
+      "channelId": "rthk-31",
+      "title": "縱橫天下事",
+      "start": "2026-12-23T02:00:00+08:00",
+      "end": "2026-12-23T02:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1797962400000",
+      "channelId": "rthk-32",
+      "title": "生活．健康．資訊",
+      "start": "2026-12-23T02:00:00+08:00",
+      "end": "2026-12-23T08:05:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1797962400000",
+      "channelId": "rthk-34",
+      "title": "廚房裡的桃花源3/4",
+      "start": "2026-12-23T02:00:00+08:00",
+      "end": "2026-12-23T02:56:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1797962400000",
+      "channelId": "rthk-35",
+      "title": "Global Business",
+      "start": "2026-12-23T02:00:00+08:00",
+      "end": "2026-12-23T03:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-33-1797963180000",
+      "channelId": "rthk-33",
+      "title": "電視劇",
+      "start": "2026-12-23T02:13:00+08:00",
+      "end": "2026-12-23T03:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1797964200000",
+      "channelId": "rthk-31",
+      "title": "天官賜福 (第一季)",
+      "start": "2026-12-23T02:30:00+08:00",
+      "end": "2026-12-23T03:00:00+08:00",
+      "description": "第二集：山鎖明光",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1797965760000",
+      "channelId": "rthk-34",
+      "title": "頻道導視(英)",
+      "start": "2026-12-23T02:56:00+08:00",
+      "end": "2026-12-23T03:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1797966000000",
+      "channelId": "rthk-31",
+      "title": "時光代理人",
+      "start": "2026-12-23T03:00:00+08:00",
+      "end": "2026-12-23T03:30:00+08:00",
+      "description": "第二集：秘方",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-33-1797966000000",
+      "channelId": "rthk-33",
+      "title": "電視劇",
+      "start": "2026-12-23T03:00:00+08:00",
+      "end": "2026-12-23T03:46:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1797966000000",
+      "channelId": "rthk-34",
+      "title": "新青年第十二季1",
+      "start": "2026-12-23T03:00:00+08:00",
+      "end": "2026-12-23T03:27:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1797966000000",
+      "channelId": "rthk-35",
+      "title": "The World Today",
+      "start": "2026-12-23T03:00:00+08:00",
+      "end": "2026-12-23T03:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1797967620000",
+      "channelId": "rthk-34",
+      "title": "頻道導視(英)",
+      "start": "2026-12-23T03:27:00+08:00",
+      "end": "2026-12-23T03:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1797967800000",
+      "channelId": "rthk-31",
+      "title": "唐朝詭事錄之西行",
+      "start": "2026-12-23T03:30:00+08:00",
+      "end": "2026-12-23T04:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1797967800000",
+      "channelId": "rthk-34",
+      "title": "書迷2",
+      "start": "2026-12-23T03:30:00+08:00",
+      "end": "2026-12-23T03:57:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1797967800000",
+      "channelId": "rthk-35",
+      "title": "World Insight with Tian Wei",
+      "start": "2026-12-23T03:30:00+08:00",
+      "end": "2026-12-23T04:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-33-1797968760000",
+      "channelId": "rthk-33",
+      "title": "電視劇",
+      "start": "2026-12-23T03:46:00+08:00",
+      "end": "2026-12-23T04:32:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1797969420000",
+      "channelId": "rthk-34",
+      "title": "頻道導視(英)",
+      "start": "2026-12-23T03:57:00+08:00",
+      "end": "2026-12-23T04:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1797969600000",
+      "channelId": "rthk-34",
+      "title": "重走馬可·波羅之路1",
+      "start": "2026-12-23T04:00:00+08:00",
+      "end": "2026-12-23T04:56:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1797969600000",
+      "channelId": "rthk-35",
+      "title": "The World Today",
+      "start": "2026-12-23T04:00:00+08:00",
+      "end": "2026-12-23T04:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1797971400000",
+      "channelId": "rthk-31",
+      "title": "31看世界 - 史前系列：冰河時期 - 冰封世界",
+      "start": "2026-12-23T04:30:00+08:00",
+      "end": "2026-12-23T05:30:00+08:00",
+      "description": "巨獸崛起",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1797971400000",
+      "channelId": "rthk-35",
+      "title": "Dialogue",
+      "start": "2026-12-23T04:30:00+08:00",
+      "end": "2026-12-23T05:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-33-1797971520000",
+      "channelId": "rthk-33",
+      "title": "今日說法",
+      "start": "2026-12-23T04:32:00+08:00",
+      "end": "2026-12-23T05:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1797972960000",
+      "channelId": "rthk-34",
+      "title": "頻道導視(英)",
+      "start": "2026-12-23T04:56:00+08:00",
+      "end": "2026-12-23T05:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-33-1797973200000",
+      "channelId": "rthk-33",
+      "title": "新聞聯播",
+      "start": "2026-12-23T05:00:00+08:00",
+      "end": "2026-12-23T05:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1797973200000",
+      "channelId": "rthk-34",
+      "title": "線下中國·北京下",
+      "start": "2026-12-23T05:00:00+08:00",
+      "end": "2026-12-23T05:27:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1797973200000",
+      "channelId": "rthk-35",
+      "title": "Global Business",
+      "start": "2026-12-23T05:00:00+08:00",
+      "end": "2026-12-23T05:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1797974820000",
+      "channelId": "rthk-34",
+      "title": "頻道導視(英)",
+      "start": "2026-12-23T05:27:00+08:00",
+      "end": "2026-12-23T05:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1797975000000",
+      "channelId": "rthk-31",
+      "title": "港式留學",
+      "start": "2026-12-23T05:30:00+08:00",
+      "end": "2026-12-23T06:00:00+08:00",
+      "description": "科研．山海經",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-33-1797975000000",
+      "channelId": "rthk-33",
+      "title": "人與自然",
+      "start": "2026-12-23T05:30:00+08:00",
+      "end": "2026-12-23T06:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1797975000000",
+      "channelId": "rthk-34",
+      "title": "商行天下3",
+      "start": "2026-12-23T05:30:00+08:00",
+      "end": "2026-12-23T05:57:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1797975000000",
+      "channelId": "rthk-35",
+      "title": "The Hub With Wang Guan",
+      "start": "2026-12-23T05:30:00+08:00",
+      "end": "2026-12-23T06:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1797976620000",
+      "channelId": "rthk-34",
+      "title": "頻道導視(英)",
+      "start": "2026-12-23T05:57:00+08:00",
+      "end": "2026-12-23T06:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1797976800000",
+      "channelId": "rthk-31",
+      "title": "凝聚香港",
+      "start": "2026-12-23T06:00:00+08:00",
+      "end": "2026-12-23T06:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-33-1797976800000",
+      "channelId": "rthk-33",
+      "title": "朝聞天下",
+      "start": "2026-12-23T06:00:00+08:00",
+      "end": "2026-12-23T08:32:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1797976800000",
+      "channelId": "rthk-34",
+      "title": "傳承（智慧篇）4",
+      "start": "2026-12-23T06:00:00+08:00",
+      "end": "2026-12-23T06:56:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1797976800000",
+      "channelId": "rthk-35",
+      "title": "The World Today",
+      "start": "2026-12-23T06:00:00+08:00",
+      "end": "2026-12-23T06:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1797978600000",
+      "channelId": "rthk-31",
+      "title": "BobieLand",
+      "start": "2026-12-23T06:30:00+08:00",
+      "end": "2026-12-23T06:50:00+08:00",
+      "description": "第三百六十九集 - 【嘉賓來了】 港隊霹靂舞代表 施嘉鑫 C Plus",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1797978600000",
+      "channelId": "rthk-35",
+      "title": "Rediscovering China",
+      "start": "2026-12-23T06:30:00+08:00",
+      "end": "2026-12-23T07:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1797979800000",
+      "channelId": "rthk-31",
+      "title": "童真無國界",
+      "start": "2026-12-23T06:50:00+08:00",
+      "end": "2026-12-23T07:05:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1797980160000",
+      "channelId": "rthk-34",
+      "title": "頻道導視(英)",
+      "start": "2026-12-23T06:56:00+08:00",
+      "end": "2026-12-23T07:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1797980400000",
+      "channelId": "rthk-34",
+      "title": "尋古中國·叩問三星堆2",
+      "start": "2026-12-23T07:00:00+08:00",
+      "end": "2026-12-23T07:27:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1797980400000",
+      "channelId": "rthk-35",
+      "title": "The Heat",
+      "start": "2026-12-23T07:00:00+08:00",
+      "end": "2026-12-23T07:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1797980700000",
+      "channelId": "rthk-31",
+      "title": "小農夫大作物 新一彈",
+      "start": "2026-12-23T07:05:00+08:00",
+      "end": "2026-12-23T07:30:00+08:00",
+      "description": "青椒",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1797982020000",
+      "channelId": "rthk-34",
+      "title": "頻道導視(英)",
+      "start": "2026-12-23T07:27:00+08:00",
+      "end": "2026-12-23T07:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1797982200000",
+      "channelId": "rthk-31",
+      "title": "灣區全媒睇",
+      "start": "2026-12-23T07:30:00+08:00",
+      "end": "2026-12-23T08:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1797982200000",
+      "channelId": "rthk-34",
+      "title": "講給世界聽的中國故事——貝聿銘與蘇州博物館",
+      "start": "2026-12-23T07:30:00+08:00",
+      "end": "2026-12-23T07:57:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1797982200000",
+      "channelId": "rthk-35",
+      "title": "The World Today",
+      "start": "2026-12-23T07:30:00+08:00",
+      "end": "2026-12-23T08:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1797983820000",
+      "channelId": "rthk-34",
+      "title": "頻道導視(英)",
+      "start": "2026-12-23T07:57:00+08:00",
+      "end": "2026-12-23T08:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1797984000000",
+      "channelId": "rthk-31",
+      "title": "生活．健康．資訊",
+      "start": "2026-12-23T08:00:00+08:00",
+      "end": "2026-12-23T08:05:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1797984000000",
+      "channelId": "rthk-34",
+      "title": "舌尖上的中國第四季1",
+      "start": "2026-12-23T08:00:00+08:00",
+      "end": "2026-12-23T08:56:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1797984000000",
+      "channelId": "rthk-35",
+      "title": "Global Business",
+      "start": "2026-12-23T08:00:00+08:00",
+      "end": "2026-12-23T09:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1797984300000",
+      "channelId": "rthk-31",
+      "title": "千禧年代",
+      "start": "2026-12-23T08:05:00+08:00",
+      "end": "2026-12-23T10:00:00+08:00",
+      "description": "千禧年代 12月23日",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1797984300000",
+      "channelId": "rthk-32",
+      "title": "千禧年代",
+      "start": "2026-12-23T08:05:00+08:00",
+      "end": "2026-12-23T10:00:00+08:00",
+      "description": "千禧年代 12月23日",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-33-1797985920000",
+      "channelId": "rthk-33",
+      "title": "生活圈",
+      "start": "2026-12-23T08:32:00+08:00",
+      "end": "2026-12-23T09:15:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1797987360000",
+      "channelId": "rthk-34",
+      "title": "頻道導視(英)",
+      "start": "2026-12-23T08:56:00+08:00",
+      "end": "2026-12-23T09:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1797987600000",
+      "channelId": "rthk-34",
+      "title": "新青年第十二季2",
+      "start": "2026-12-23T09:00:00+08:00",
+      "end": "2026-12-23T09:27:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1797987600000",
+      "channelId": "rthk-35",
+      "title": "The World Today",
+      "start": "2026-12-23T09:00:00+08:00",
+      "end": "2026-12-23T09:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-33-1797988500000",
+      "channelId": "rthk-33",
+      "title": "電視劇",
+      "start": "2026-12-23T09:15:00+08:00",
+      "end": "2026-12-23T10:01:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1797989220000",
+      "channelId": "rthk-34",
+      "title": "頻道導視(英)",
+      "start": "2026-12-23T09:27:00+08:00",
+      "end": "2026-12-23T09:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1797989400000",
+      "channelId": "rthk-34",
+      "title": "書迷4",
+      "start": "2026-12-23T09:30:00+08:00",
+      "end": "2026-12-23T09:57:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1797989400000",
+      "channelId": "rthk-35",
+      "title": "China 24",
+      "start": "2026-12-23T09:30:00+08:00",
+      "end": "2026-12-23T10:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1797991020000",
+      "channelId": "rthk-34",
+      "title": "頻道導視(英)",
+      "start": "2026-12-23T09:57:00+08:00",
+      "end": "2026-12-23T10:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1797991200000",
+      "channelId": "rthk-31",
+      "title": "故鄉，別來無恙",
+      "start": "2026-12-23T10:00:00+08:00",
+      "end": "2026-12-23T10:55:00+08:00",
+      "description": "第十二集: 苟丹丹重新帶貨事業",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1797991200000",
+      "channelId": "rthk-32",
+      "title": "生活．健康．資訊",
+      "start": "2026-12-23T10:00:00+08:00",
+      "end": "2026-12-23T10:05:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1797991200000",
+      "channelId": "rthk-34",
+      "title": "重走馬可·波羅之路1",
+      "start": "2026-12-23T10:00:00+08:00",
+      "end": "2026-12-23T10:56:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1797991200000",
+      "channelId": "rthk-35",
+      "title": "The World Today",
+      "start": "2026-12-23T10:00:00+08:00",
+      "end": "2026-12-23T10:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-33-1797991260000",
+      "channelId": "rthk-33",
+      "title": "電視劇",
+      "start": "2026-12-23T10:01:00+08:00",
+      "end": "2026-12-23T10:47:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1797991500000",
+      "channelId": "rthk-32",
+      "title": "灣區全媒睇",
+      "start": "2026-12-23T10:05:00+08:00",
+      "end": "2026-12-23T10:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1797993000000",
+      "channelId": "rthk-32",
+      "title": "生活．健康．資訊",
+      "start": "2026-12-23T10:30:00+08:00",
+      "end": "2026-12-23T10:35:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1797993000000",
+      "channelId": "rthk-35",
+      "title": "World Insight with Tian Wei",
+      "start": "2026-12-23T10:30:00+08:00",
+      "end": "2026-12-23T11:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1797993300000",
+      "channelId": "rthk-32",
+      "title": "凝聚香港",
+      "start": "2026-12-23T10:35:00+08:00",
+      "end": "2026-12-23T11:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-33-1797994020000",
+      "channelId": "rthk-33",
+      "title": "電視劇",
+      "start": "2026-12-23T10:47:00+08:00",
+      "end": "2026-12-23T11:33:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1797994500000",
+      "channelId": "rthk-31",
+      "title": "生活．健康．資訊",
+      "start": "2026-12-23T10:55:00+08:00",
+      "end": "2026-12-23T11:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1797994560000",
+      "channelId": "rthk-34",
+      "title": "頻道導視(英)",
+      "start": "2026-12-23T10:56:00+08:00",
+      "end": "2026-12-23T11:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1797994800000",
+      "channelId": "rthk-31",
+      "title": "學人沙龍",
+      "start": "2026-12-23T11:00:00+08:00",
+      "end": "2026-12-23T12:00:00+08:00",
+      "description": "落腳香江開生路",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1797994800000",
+      "channelId": "rthk-32",
+      "title": "新聞簡報",
+      "start": "2026-12-23T11:00:00+08:00",
+      "end": "2026-12-23T11:10:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1797994800000",
+      "channelId": "rthk-34",
+      "title": "線下中國·北京下",
+      "start": "2026-12-23T11:00:00+08:00",
+      "end": "2026-12-23T11:27:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1797994800000",
+      "channelId": "rthk-35",
+      "title": "The World Today",
+      "start": "2026-12-23T11:00:00+08:00",
+      "end": "2026-12-23T11:15:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1797995400000",
+      "channelId": "rthk-32",
+      "title": "生活．健康．資訊",
+      "start": "2026-12-23T11:10:00+08:00",
+      "end": "2026-12-23T11:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1797995700000",
+      "channelId": "rthk-35",
+      "title": "Sports Scene",
+      "start": "2026-12-23T11:15:00+08:00",
+      "end": "2026-12-23T11:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1797996420000",
+      "channelId": "rthk-34",
+      "title": "頻道導視(英)",
+      "start": "2026-12-23T11:27:00+08:00",
+      "end": "2026-12-23T11:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1797996600000",
+      "channelId": "rthk-32",
+      "title": "新聞簡報",
+      "start": "2026-12-23T11:30:00+08:00",
+      "end": "2026-12-23T11:40:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1797996600000",
+      "channelId": "rthk-34",
+      "title": "商行天下3",
+      "start": "2026-12-23T11:30:00+08:00",
+      "end": "2026-12-23T11:57:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1797996600000",
+      "channelId": "rthk-35",
+      "title": "The Point with Liu Xin",
+      "start": "2026-12-23T11:30:00+08:00",
+      "end": "2026-12-23T12:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-33-1797996780000",
+      "channelId": "rthk-33",
+      "title": "人與自然",
+      "start": "2026-12-23T11:33:00+08:00",
+      "end": "2026-12-23T12:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1797997200000",
+      "channelId": "rthk-32",
+      "title": "生活．健康．資訊",
+      "start": "2026-12-23T11:40:00+08:00",
+      "end": "2026-12-23T12:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1797998220000",
+      "channelId": "rthk-34",
+      "title": "頻道導視(英)",
+      "start": "2026-12-23T11:57:00+08:00",
+      "end": "2026-12-23T12:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1797998400000",
+      "channelId": "rthk-31",
+      "title": "31看世界 - 綠色好事",
+      "start": "2026-12-23T12:00:00+08:00",
+      "end": "2026-12-23T13:00:00+08:00",
+      "description": "城市蛻變",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1797998400000",
+      "channelId": "rthk-32",
+      "title": "新聞簡報",
+      "start": "2026-12-23T12:00:00+08:00",
+      "end": "2026-12-23T12:10:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-33-1797998400000",
+      "channelId": "rthk-33",
+      "title": "新聞30分",
+      "start": "2026-12-23T12:00:00+08:00",
+      "end": "2026-12-23T12:32:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1797998400000",
+      "channelId": "rthk-34",
+      "title": "傳承（智慧篇）4",
+      "start": "2026-12-23T12:00:00+08:00",
+      "end": "2026-12-23T12:56:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1797998400000",
+      "channelId": "rthk-35",
+      "title": "Global Watch",
+      "start": "2026-12-23T12:00:00+08:00",
+      "end": "2026-12-23T13:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1797999000000",
+      "channelId": "rthk-32",
+      "title": "生活．健康．資訊",
+      "start": "2026-12-23T12:10:00+08:00",
+      "end": "2026-12-23T12:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1798000200000",
+      "channelId": "rthk-32",
+      "title": "新聞簡報",
+      "start": "2026-12-23T12:30:00+08:00",
+      "end": "2026-12-23T12:40:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-33-1798000320000",
+      "channelId": "rthk-33",
+      "title": "今日說法",
+      "start": "2026-12-23T12:32:00+08:00",
+      "end": "2026-12-23T13:01:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1798000800000",
+      "channelId": "rthk-32",
+      "title": "生活．健康．資訊",
+      "start": "2026-12-23T12:40:00+08:00",
+      "end": "2026-12-23T13:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1798001760000",
+      "channelId": "rthk-34",
+      "title": "頻道導視(英)",
+      "start": "2026-12-23T12:56:00+08:00",
+      "end": "2026-12-23T13:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1798002000000",
+      "channelId": "rthk-31",
+      "title": "新聞簡報",
+      "start": "2026-12-23T13:00:00+08:00",
+      "end": "2026-12-23T13:07:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1798002000000",
+      "channelId": "rthk-32",
+      "title": "新聞簡報",
+      "start": "2026-12-23T13:00:00+08:00",
+      "end": "2026-12-23T13:07:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1798002000000",
+      "channelId": "rthk-34",
+      "title": "尋古中國·叩問三星堆2",
+      "start": "2026-12-23T13:00:00+08:00",
+      "end": "2026-12-23T13:27:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1798002000000",
+      "channelId": "rthk-35",
+      "title": "The World Today",
+      "start": "2026-12-23T13:00:00+08:00",
+      "end": "2026-12-23T13:15:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-33-1798002060000",
+      "channelId": "rthk-33",
+      "title": "動物世界",
+      "start": "2026-12-23T13:01:00+08:00",
+      "end": "2026-12-23T13:33:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1798002420000",
+      "channelId": "rthk-31",
+      "title": "生活．健康．資訊",
+      "start": "2026-12-23T13:07:00+08:00",
+      "end": "2026-12-23T13:10:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1798002420000",
+      "channelId": "rthk-32",
+      "title": "生活．健康．資訊",
+      "start": "2026-12-23T13:07:00+08:00",
+      "end": "2026-12-23T13:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1798002600000",
+      "channelId": "rthk-31",
+      "title": "精靈一點",
+      "start": "2026-12-23T13:10:00+08:00",
+      "end": "2026-12-23T14:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1798002900000",
+      "channelId": "rthk-35",
+      "title": "Sports Scene",
+      "start": "2026-12-23T13:15:00+08:00",
+      "end": "2026-12-23T13:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1798003620000",
+      "channelId": "rthk-34",
+      "title": "頻道導視(英)",
+      "start": "2026-12-23T13:27:00+08:00",
+      "end": "2026-12-23T13:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1798003800000",
+      "channelId": "rthk-32",
+      "title": "新聞簡報",
+      "start": "2026-12-23T13:30:00+08:00",
+      "end": "2026-12-23T13:37:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1798003800000",
+      "channelId": "rthk-34",
+      "title": "講給世界聽的中國故事——貝聿銘與蘇州博物館",
+      "start": "2026-12-23T13:30:00+08:00",
+      "end": "2026-12-23T13:57:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1798003800000",
+      "channelId": "rthk-35",
+      "title": "Rediscovering China",
+      "start": "2026-12-23T13:30:00+08:00",
+      "end": "2026-12-23T14:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-33-1798003980000",
+      "channelId": "rthk-33",
+      "title": "電視劇",
+      "start": "2026-12-23T13:33:00+08:00",
+      "end": "2026-12-23T14:19:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1798004220000",
+      "channelId": "rthk-32",
+      "title": "生活．健康．資訊",
+      "start": "2026-12-23T13:37:00+08:00",
+      "end": "2026-12-23T14:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1798005420000",
+      "channelId": "rthk-34",
+      "title": "頻道導視(英)",
+      "start": "2026-12-23T13:57:00+08:00",
+      "end": "2026-12-23T14:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1798005600000",
+      "channelId": "rthk-31",
+      "title": "生活．健康．資訊",
+      "start": "2026-12-23T14:00:00+08:00",
+      "end": "2026-12-23T14:05:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1798005600000",
+      "channelId": "rthk-32",
+      "title": "新聞簡報",
+      "start": "2026-12-23T14:00:00+08:00",
+      "end": "2026-12-23T14:10:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1798005600000",
+      "channelId": "rthk-34",
+      "title": "舌尖上的中國第四季1",
+      "start": "2026-12-23T14:00:00+08:00",
+      "end": "2026-12-23T14:56:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1798005600000",
+      "channelId": "rthk-35",
+      "title": "The World Today",
+      "start": "2026-12-23T14:00:00+08:00",
+      "end": "2026-12-23T14:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1798005900000",
+      "channelId": "rthk-31",
+      "title": "我的阿勒泰",
+      "start": "2026-12-23T14:05:00+08:00",
+      "end": "2026-12-23T14:50:00+08:00",
+      "description": "第四集：張鳳俠、文秀跟蘇力坦、巴太轉場",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1798006200000",
+      "channelId": "rthk-32",
+      "title": "生活．健康．資訊",
+      "start": "2026-12-23T14:10:00+08:00",
+      "end": "2026-12-23T14:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-33-1798006740000",
+      "channelId": "rthk-33",
+      "title": "電視劇",
+      "start": "2026-12-23T14:19:00+08:00",
+      "end": "2026-12-23T15:05:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1798007400000",
+      "channelId": "rthk-32",
+      "title": "新聞簡報",
+      "start": "2026-12-23T14:30:00+08:00",
+      "end": "2026-12-23T14:40:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1798007400000",
+      "channelId": "rthk-35",
+      "title": "The Heat",
+      "start": "2026-12-23T14:30:00+08:00",
+      "end": "2026-12-23T15:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1798008000000",
+      "channelId": "rthk-32",
+      "title": "生活．健康．資訊",
+      "start": "2026-12-23T14:40:00+08:00",
+      "end": "2026-12-23T15:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1798008600000",
+      "channelId": "rthk-31",
+      "title": "我的阿勒泰",
+      "start": "2026-12-23T14:50:00+08:00",
+      "end": "2026-12-23T15:35:00+08:00",
+      "description": "第五集：張鳯俠在仙女灣巧遇高曉亮",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1798008960000",
+      "channelId": "rthk-34",
+      "title": "頻道導視(英)",
+      "start": "2026-12-23T14:56:00+08:00",
+      "end": "2026-12-23T15:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1798009200000",
+      "channelId": "rthk-32",
+      "title": "新聞簡報",
+      "start": "2026-12-23T15:00:00+08:00",
+      "end": "2026-12-23T15:10:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1798009200000",
+      "channelId": "rthk-34",
+      "title": "新青年第十二季2",
+      "start": "2026-12-23T15:00:00+08:00",
+      "end": "2026-12-23T15:27:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1798009200000",
+      "channelId": "rthk-35",
+      "title": "The World Today",
+      "start": "2026-12-23T15:00:00+08:00",
+      "end": "2026-12-23T15:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-33-1798009500000",
+      "channelId": "rthk-33",
+      "title": "電視劇",
+      "start": "2026-12-23T15:05:00+08:00",
+      "end": "2026-12-23T15:51:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1798009800000",
+      "channelId": "rthk-32",
+      "title": "生活．健康．資訊",
+      "start": "2026-12-23T15:10:00+08:00",
+      "end": "2026-12-23T15:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1798010820000",
+      "channelId": "rthk-34",
+      "title": "頻道導視(英)",
+      "start": "2026-12-23T15:27:00+08:00",
+      "end": "2026-12-23T15:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1798011000000",
+      "channelId": "rthk-32",
+      "title": "新聞簡報",
+      "start": "2026-12-23T15:30:00+08:00",
+      "end": "2026-12-23T15:40:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1798011000000",
+      "channelId": "rthk-34",
+      "title": "書迷4",
+      "start": "2026-12-23T15:30:00+08:00",
+      "end": "2026-12-23T15:57:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1798011000000",
+      "channelId": "rthk-35",
+      "title": "Sports Scene",
+      "start": "2026-12-23T15:30:00+08:00",
+      "end": "2026-12-23T16:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1798011300000",
+      "channelId": "rthk-31",
+      "title": "灣區全媒睇",
+      "start": "2026-12-23T15:35:00+08:00",
+      "end": "2026-12-23T16:05:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1798011600000",
+      "channelId": "rthk-32",
+      "title": "生活．健康．資訊",
+      "start": "2026-12-23T15:40:00+08:00",
+      "end": "2026-12-23T16:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-33-1798012260000",
+      "channelId": "rthk-33",
+      "title": "電視劇",
+      "start": "2026-12-23T15:51:00+08:00",
+      "end": "2026-12-23T16:39:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1798012620000",
+      "channelId": "rthk-34",
+      "title": "頻道導視(英)",
+      "start": "2026-12-23T15:57:00+08:00",
+      "end": "2026-12-23T16:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1798012800000",
+      "channelId": "rthk-32",
+      "title": "新聞簡報",
+      "start": "2026-12-23T16:00:00+08:00",
+      "end": "2026-12-23T16:10:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1798012800000",
+      "channelId": "rthk-34",
+      "title": "重走馬可·波羅之路1",
+      "start": "2026-12-23T16:00:00+08:00",
+      "end": "2026-12-23T16:56:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1798012800000",
+      "channelId": "rthk-35",
+      "title": "The World Today",
+      "start": "2026-12-23T16:00:00+08:00",
+      "end": "2026-12-23T16:15:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1798013100000",
+      "channelId": "rthk-31",
+      "title": "凝聚香港",
+      "start": "2026-12-23T16:05:00+08:00",
+      "end": "2026-12-23T16:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1798013400000",
+      "channelId": "rthk-32",
+      "title": "生活．健康．資訊",
+      "start": "2026-12-23T16:10:00+08:00",
+      "end": "2026-12-23T16:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1798013700000",
+      "channelId": "rthk-35",
+      "title": "Global Business",
+      "start": "2026-12-23T16:15:00+08:00",
+      "end": "2026-12-23T17:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1798014600000",
+      "channelId": "rthk-31",
+      "title": "BobieLand",
+      "start": "2026-12-23T16:30:00+08:00",
+      "end": "2026-12-23T16:45:00+08:00",
+      "description": "第三百七十集 - 【More More魔術see – 聖誕飄雪/ 手作Easy Job – DIY聖誕裝飾】",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1798014600000",
+      "channelId": "rthk-32",
+      "title": "新聞簡報",
+      "start": "2026-12-23T16:30:00+08:00",
+      "end": "2026-12-23T16:40:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-33-1798015140000",
+      "channelId": "rthk-33",
+      "title": "人與自然",
+      "start": "2026-12-23T16:39:00+08:00",
+      "end": "2026-12-23T17:08:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1798015200000",
+      "channelId": "rthk-32",
+      "title": "生活．健康．資訊",
+      "start": "2026-12-23T16:40:00+08:00",
+      "end": "2026-12-23T17:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1798015500000",
+      "channelId": "rthk-31",
+      "title": "童真無國界",
+      "start": "2026-12-23T16:45:00+08:00",
+      "end": "2026-12-23T17:05:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1798016160000",
+      "channelId": "rthk-34",
+      "title": "頻道導視(英)",
+      "start": "2026-12-23T16:56:00+08:00",
+      "end": "2026-12-23T17:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1798016400000",
+      "channelId": "rthk-32",
+      "title": "新聞簡報",
+      "start": "2026-12-23T17:00:00+08:00",
+      "end": "2026-12-23T17:10:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1798016400000",
+      "channelId": "rthk-34",
+      "title": "線下中國·北京下",
+      "start": "2026-12-23T17:00:00+08:00",
+      "end": "2026-12-23T17:27:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1798016400000",
+      "channelId": "rthk-35",
+      "title": "The World Today",
+      "start": "2026-12-23T17:00:00+08:00",
+      "end": "2026-12-23T17:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1798016700000",
+      "channelId": "rthk-31",
+      "title": "小農夫大作物 新一彈",
+      "start": "2026-12-23T17:05:00+08:00",
+      "end": "2026-12-23T17:30:00+08:00",
+      "description": "便當",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-33-1798016880000",
+      "channelId": "rthk-33",
+      "title": "第一動畫樂園",
+      "start": "2026-12-23T17:08:00+08:00",
+      "end": "2026-12-23T19:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1798017000000",
+      "channelId": "rthk-32",
+      "title": "生活．健康．資訊",
+      "start": "2026-12-23T17:10:00+08:00",
+      "end": "2026-12-23T17:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1798018020000",
+      "channelId": "rthk-34",
+      "title": "頻道導視(英)",
+      "start": "2026-12-23T17:27:00+08:00",
+      "end": "2026-12-23T17:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1798018200000",
+      "channelId": "rthk-31",
+      "title": "港式留學",
+      "start": "2026-12-23T17:30:00+08:00",
+      "end": "2026-12-23T18:00:00+08:00",
+      "description": "科研．山海經",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1798018200000",
+      "channelId": "rthk-32",
+      "title": "新聞簡報",
+      "start": "2026-12-23T17:30:00+08:00",
+      "end": "2026-12-23T17:40:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1798018200000",
+      "channelId": "rthk-34",
+      "title": "商行天下3",
+      "start": "2026-12-23T17:30:00+08:00",
+      "end": "2026-12-23T17:57:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1798018200000",
+      "channelId": "rthk-35",
+      "title": "The Vibe",
+      "start": "2026-12-23T17:30:00+08:00",
+      "end": "2026-12-23T18:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1798018800000",
+      "channelId": "rthk-32",
+      "title": "生活．健康．資訊",
+      "start": "2026-12-23T17:40:00+08:00",
+      "end": "2026-12-23T18:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1798019820000",
+      "channelId": "rthk-34",
+      "title": "頻道導視(英)",
+      "start": "2026-12-23T17:57:00+08:00",
+      "end": "2026-12-23T18:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1798020000000",
+      "channelId": "rthk-31",
+      "title": "灣區全媒睇",
+      "start": "2026-12-23T18:00:00+08:00",
+      "end": "2026-12-23T18:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1798020000000",
+      "channelId": "rthk-32",
+      "title": "新聞簡報",
+      "start": "2026-12-23T18:00:00+08:00",
+      "end": "2026-12-23T18:10:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1798020000000",
+      "channelId": "rthk-34",
+      "title": "傳承（智慧篇）4",
+      "start": "2026-12-23T18:00:00+08:00",
+      "end": "2026-12-23T18:56:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1798020000000",
+      "channelId": "rthk-35",
+      "title": "The World Today",
+      "start": "2026-12-23T18:00:00+08:00",
+      "end": "2026-12-23T18:15:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1798020600000",
+      "channelId": "rthk-32",
+      "title": "生活．健康．資訊",
+      "start": "2026-12-23T18:10:00+08:00",
+      "end": "2026-12-23T18:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1798020900000",
+      "channelId": "rthk-35",
+      "title": "Africa Live",
+      "start": "2026-12-23T18:15:00+08:00",
+      "end": "2026-12-23T19:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1798021800000",
+      "channelId": "rthk-31",
+      "title": "凝聚香港",
+      "start": "2026-12-23T18:30:00+08:00",
+      "end": "2026-12-23T19:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1798021800000",
+      "channelId": "rthk-32",
+      "title": "新聞簡報",
+      "start": "2026-12-23T18:30:00+08:00",
+      "end": "2026-12-23T18:40:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1798022400000",
+      "channelId": "rthk-32",
+      "title": "生活．健康．資訊",
+      "start": "2026-12-23T18:40:00+08:00",
+      "end": "2026-12-23T19:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1798023360000",
+      "channelId": "rthk-34",
+      "title": "頻道導視(英)",
+      "start": "2026-12-23T18:56:00+08:00",
+      "end": "2026-12-23T19:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1798023600000",
+      "channelId": "rthk-31",
+      "title": "新聞天地",
+      "start": "2026-12-23T19:00:00+08:00",
+      "end": "2026-12-23T19:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1798023600000",
+      "channelId": "rthk-32",
+      "title": "新聞天地",
+      "start": "2026-12-23T19:00:00+08:00",
+      "end": "2026-12-23T19:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-33-1798023600000",
+      "channelId": "rthk-33",
+      "title": "新聞聯播",
+      "start": "2026-12-23T19:00:00+08:00",
+      "end": "2026-12-23T19:32:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1798023600000",
+      "channelId": "rthk-34",
+      "title": "尋古中國·叩問三星堆2",
+      "start": "2026-12-23T19:00:00+08:00",
+      "end": "2026-12-23T19:27:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1798023600000",
+      "channelId": "rthk-35",
+      "title": "Asia Today",
+      "start": "2026-12-23T19:00:00+08:00",
+      "end": "2026-12-23T19:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1798025220000",
+      "channelId": "rthk-34",
+      "title": "頻道導視(英)",
+      "start": "2026-12-23T19:27:00+08:00",
+      "end": "2026-12-23T19:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1798025400000",
+      "channelId": "rthk-31",
+      "title": "如果奔跑是我的人生",
+      "start": "2026-12-23T19:30:00+08:00",
+      "end": "2026-12-23T20:25:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1798025400000",
+      "channelId": "rthk-32",
+      "title": "大局觀",
+      "start": "2026-12-23T19:30:00+08:00",
+      "end": "2026-12-23T20:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1798025400000",
+      "channelId": "rthk-34",
+      "title": "講給世界聽的中國故事——貝聿銘與蘇州博物館",
+      "start": "2026-12-23T19:30:00+08:00",
+      "end": "2026-12-23T19:57:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1798025400000",
+      "channelId": "rthk-35",
+      "title": "Dialogue",
+      "start": "2026-12-23T19:30:00+08:00",
+      "end": "2026-12-23T20:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-33-1798025520000",
+      "channelId": "rthk-33",
+      "title": "天氣預報",
+      "start": "2026-12-23T19:32:00+08:00",
+      "end": "2026-12-23T19:40:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-33-1798026000000",
+      "channelId": "rthk-33",
+      "title": "電視劇",
+      "start": "2026-12-23T19:40:00+08:00",
+      "end": "2026-12-23T20:26:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1798027020000",
+      "channelId": "rthk-34",
+      "title": "頻道導視(英)",
+      "start": "2026-12-23T19:57:00+08:00",
+      "end": "2026-12-23T20:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1798027200000",
+      "channelId": "rthk-32",
+      "title": "晚間新聞",
+      "start": "2026-12-23T20:00:00+08:00",
+      "end": "2026-12-23T20:15:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1798027200000",
+      "channelId": "rthk-34",
+      "title": "舌尖上的中國第四季1",
+      "start": "2026-12-23T20:00:00+08:00",
+      "end": "2026-12-23T20:56:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1798027200000",
+      "channelId": "rthk-35",
+      "title": "The World Today",
+      "start": "2026-12-23T20:00:00+08:00",
+      "end": "2026-12-23T20:15:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1798028100000",
+      "channelId": "rthk-32",
+      "title": "時事脈動",
+      "start": "2026-12-23T20:15:00+08:00",
+      "end": "2026-12-23T21:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1798028100000",
+      "channelId": "rthk-35",
+      "title": "China 24",
+      "start": "2026-12-23T20:15:00+08:00",
+      "end": "2026-12-23T21:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1798028700000",
+      "channelId": "rthk-31",
+      "title": "政正關你事",
+      "start": "2026-12-23T20:25:00+08:00",
+      "end": "2026-12-23T20:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-33-1798028760000",
+      "channelId": "rthk-33",
+      "title": "電視劇",
+      "start": "2026-12-23T20:26:00+08:00",
+      "end": "2026-12-23T21:14:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1798029000000",
+      "channelId": "rthk-31",
+      "title": "唐朝詭事錄之西行",
+      "start": "2026-12-23T20:30:00+08:00",
+      "end": "2026-12-23T21:20:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1798030560000",
+      "channelId": "rthk-34",
+      "title": "頻道導視(英)",
+      "start": "2026-12-23T20:56:00+08:00",
+      "end": "2026-12-23T21:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1798030800000",
+      "channelId": "rthk-32",
+      "title": "Power Up Your English 3.0",
+      "start": "2026-12-23T21:00:00+08:00",
+      "end": "2026-12-23T21:30:00+08:00",
+      "description": "活力英語 3.0 - EP2",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1798030800000",
+      "channelId": "rthk-34",
+      "title": "新青年第十二季2",
+      "start": "2026-12-23T21:00:00+08:00",
+      "end": "2026-12-23T21:27:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1798030800000",
+      "channelId": "rthk-35",
+      "title": "Global Business",
+      "start": "2026-12-23T21:00:00+08:00",
+      "end": "2026-12-23T21:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-33-1798031640000",
+      "channelId": "rthk-33",
+      "title": "焦點訪談",
+      "start": "2026-12-23T21:14:00+08:00",
+      "end": "2026-12-23T21:31:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1798032000000",
+      "channelId": "rthk-31",
+      "title": "天下為公：孫中山",
+      "start": "2026-12-23T21:20:00+08:00",
+      "end": "2026-12-23T21:25:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1798032300000",
+      "channelId": "rthk-31",
+      "title": "政正關你事",
+      "start": "2026-12-23T21:25:00+08:00",
+      "end": "2026-12-23T21:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1798032420000",
+      "channelId": "rthk-34",
+      "title": "頻道導視(英)",
+      "start": "2026-12-23T21:27:00+08:00",
+      "end": "2026-12-23T21:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1798032600000",
+      "channelId": "rthk-31",
+      "title": "醫生與你",
+      "start": "2026-12-23T21:30:00+08:00",
+      "end": "2026-12-23T22:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1798032600000",
+      "channelId": "rthk-32",
+      "title": "大自然 生態人3",
+      "start": "2026-12-23T21:30:00+08:00",
+      "end": "2026-12-23T22:00:00+08:00",
+      "description": "尋找海草蹤影",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1798032600000",
+      "channelId": "rthk-34",
+      "title": "書迷4",
+      "start": "2026-12-23T21:30:00+08:00",
+      "end": "2026-12-23T21:57:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1798032600000",
+      "channelId": "rthk-35",
+      "title": "The Point with Liu Xin",
+      "start": "2026-12-23T21:30:00+08:00",
+      "end": "2026-12-23T22:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-33-1798032660000",
+      "channelId": "rthk-33",
+      "title": "人與自然",
+      "start": "2026-12-23T21:31:00+08:00",
+      "end": "2026-12-23T22:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1798034220000",
+      "channelId": "rthk-34",
+      "title": "頻道導視(英)",
+      "start": "2026-12-23T21:57:00+08:00",
+      "end": "2026-12-23T22:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1798034400000",
+      "channelId": "rthk-31",
+      "title": "大局觀",
+      "start": "2026-12-23T22:00:00+08:00",
+      "end": "2026-12-23T22:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1798034400000",
+      "channelId": "rthk-32",
+      "title": "政正關你事",
+      "start": "2026-12-23T22:00:00+08:00",
+      "end": "2026-12-23T22:05:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-33-1798034400000",
+      "channelId": "rthk-33",
+      "title": "晚間新聞",
+      "start": "2026-12-23T22:00:00+08:00",
+      "end": "2026-12-23T22:32:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1798034400000",
+      "channelId": "rthk-34",
+      "title": "重走馬可·波羅之路1",
+      "start": "2026-12-23T22:00:00+08:00",
+      "end": "2026-12-23T22:56:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1798034400000",
+      "channelId": "rthk-35",
+      "title": "The World Today",
+      "start": "2026-12-23T22:00:00+08:00",
+      "end": "2026-12-23T22:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1798034700000",
+      "channelId": "rthk-32",
+      "title": "凝聚香港",
+      "start": "2026-12-23T22:05:00+08:00",
+      "end": "2026-12-23T22:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1798036200000",
+      "channelId": "rthk-31",
+      "title": "故鄉，別來無恙",
+      "start": "2026-12-23T22:30:00+08:00",
+      "end": "2026-12-23T23:30:00+08:00",
+      "description": "第十二集: 苟丹丹重新帶貨事業",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1798036200000",
+      "channelId": "rthk-32",
+      "title": "生活．健康．資訊",
+      "start": "2026-12-23T22:30:00+08:00",
+      "end": "2026-12-23T23:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1798036200000",
+      "channelId": "rthk-35",
+      "title": "World Insight with Tian Wei",
+      "start": "2026-12-23T22:30:00+08:00",
+      "end": "2026-12-23T23:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-33-1798036320000",
+      "channelId": "rthk-33",
+      "title": "電視劇",
+      "start": "2026-12-23T22:32:00+08:00",
+      "end": "2026-12-23T23:20:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1798037760000",
+      "channelId": "rthk-34",
+      "title": "頻道導視(英)",
+      "start": "2026-12-23T22:56:00+08:00",
+      "end": "2026-12-23T23:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1798038000000",
+      "channelId": "rthk-32",
+      "title": "大局觀",
+      "start": "2026-12-23T23:00:00+08:00",
+      "end": "2026-12-23T23:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1798038000000",
+      "channelId": "rthk-34",
+      "title": "線下中國·北京下",
+      "start": "2026-12-23T23:00:00+08:00",
+      "end": "2026-12-23T23:27:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1798038000000",
+      "channelId": "rthk-35",
+      "title": "The World Today",
+      "start": "2026-12-23T23:00:00+08:00",
+      "end": "2026-12-23T23:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-33-1798039200000",
+      "channelId": "rthk-33",
+      "title": "電視劇",
+      "start": "2026-12-23T23:20:00+08:00",
+      "end": "2026-12-24T00:07:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1798039620000",
+      "channelId": "rthk-34",
+      "title": "頻道導視(英)",
+      "start": "2026-12-23T23:27:00+08:00",
+      "end": "2026-12-23T23:30:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-31-1798039800000",
+      "channelId": "rthk-31",
+      "title": "凝聚香港",
+      "start": "2026-12-23T23:30:00+08:00",
+      "end": "2026-12-24T00:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-32-1798039800000",
+      "channelId": "rthk-32",
+      "title": "時事脈動",
+      "start": "2026-12-23T23:30:00+08:00",
+      "end": "2026-12-24T00:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1798039800000",
+      "channelId": "rthk-34",
+      "title": "商行天下3",
+      "start": "2026-12-23T23:30:00+08:00",
+      "end": "2026-12-23T23:57:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-35-1798039800000",
+      "channelId": "rthk-35",
+      "title": "The Vibe",
+      "start": "2026-12-23T23:30:00+08:00",
+      "end": "2026-12-24T00:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    },
+    {
+      "id": "rthk-34-1798041420000",
+      "channelId": "rthk-34",
+      "title": "頻道導視(英)",
+      "start": "2026-12-23T23:57:00+08:00",
+      "end": "2026-12-24T00:00:00+08:00",
+      "description": "",
+      "source": "港台",
+      "fetchedAt": "2026-12-14T03:49:43.263Z"
+    }
+  ],
+  "sourceStatus": {
+    "TVB": {
+      "complete": false,
+      "refreshed": false,
+      "error": null,
+      "channels": {
+        "tvb-81": {
+          "count": 0,
+          "complete": false,
+          "lastSuccessAt": null,
+          "refreshed": false
+        },
+        "tvb-82": {
+          "count": 0,
+          "complete": false,
+          "lastSuccessAt": null,
+          "refreshed": false
+        },
+        "tvb-83": {
+          "count": 0,
+          "complete": false,
+          "lastSuccessAt": null,
+          "refreshed": false
+        },
+        "tvb-84": {
+          "count": 0,
+          "complete": false,
+          "lastSuccessAt": null,
+          "refreshed": false
+        }
+      }
+    },
+    "HOY": {
+      "complete": false,
+      "refreshed": false,
+      "error": null,
+      "channels": {
+        "hoy-76": {
+          "count": 0,
+          "complete": false,
+          "lastSuccessAt": null,
+          "refreshed": false
+        },
+        "hoy-77": {
+          "count": 0,
+          "complete": false,
+          "lastSuccessAt": null,
+          "refreshed": false
+        },
+        "hoy-78": {
+          "count": 0,
+          "complete": false,
+          "lastSuccessAt": null,
+          "refreshed": false
+        }
+      }
+    },
+    "港台": {
+      "complete": true,
+      "refreshed": true,
+      "error": null,
+      "channels": {
+        "rthk-31": {
+          "count": 44,
+          "complete": true,
+          "lastSuccessAt": "2026-12-14T03:49:43.263Z",
+          "refreshed": true
+        },
+        "rthk-32": {
+          "count": 54,
+          "complete": true,
+          "lastSuccessAt": "2026-12-14T03:49:43.263Z",
+          "refreshed": true
+        },
+        "rthk-33": {
+          "count": 35,
+          "complete": true,
+          "lastSuccessAt": "2026-12-14T03:49:43.263Z",
+          "refreshed": true
+        },
+        "rthk-34": {
+          "count": 72,
+          "complete": true,
+          "lastSuccessAt": "2026-12-14T03:49:43.263Z",
+          "refreshed": true
+        },
+        "rthk-35": {
+          "count": 45,
+          "complete": true,
+          "lastSuccessAt": "2026-12-14T03:49:43.263Z",
+          "refreshed": true
+        }
+      }
+    },
+    "ViuTV": {
+      "complete": false,
+      "refreshed": false,
+      "error": null,
+      "channels": {
+        "viu-96": {
+          "count": 0,
+          "complete": false,
+          "lastSuccessAt": null,
+          "refreshed": false
+        },
+        "viu-99": {
+          "count": 0,
+          "complete": false,
+          "lastSuccessAt": null,
+          "refreshed": false
+        }
+      }
+    }
+  }
+}
