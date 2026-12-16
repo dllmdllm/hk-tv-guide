@@ -1,47 +1,85 @@
-name: Update schedules and deploy
+name: Update schedules and deploy (manual only)
 
+# Oracle VPS (Tailscale site) is the sole production pipeline. This workflow
+# is retained for manual emergency use only; it no longer runs on a schedule
+# or on push, so the two pipelines cannot fork (H-01).
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "17 */4 * * *"
-  push:
-    branches: [main]
 
 permissions:
-  contents: write
-  pages: write
-  id-token: write
+  contents: read
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  update:
+  build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      fetch-status: ${{ steps.fetch.outputs.status }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: main
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - name: Refresh TV schedules
-        run: npm run fetch-data
+        id: fetch
+        run: |
+          set +e
+          npm run fetch-data
+          status=$?
+          set -e
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          # 0 = clean, 2 = partial update with new data written (continue and
+          # surface at the end), 1 = all sources failed (stop here).
+          if [ "$status" -eq 1 ]; then
+            echo "All sources failed; no new data to publish." >&2
+            exit 1
+          fi
       - run: npm test
       - name: Save new schedule archives
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/data
-          git diff --cached --quiet || git commit -m "data: refresh TV schedules"
-          git push
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+          if git diff --cached --quiet; then
+            echo "No schedule changes to save."
+            exit 0
+          fi
+          git commit -m "data: refresh TV schedules"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
           path: ./out
-      - uses: actions/deploy-pages@v4
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
         id: deployment
+      - name: Surface partial fetch failure
+        if: needs.build.outputs.fetch-status == '2'
+        run: |
+          echo "Partial update was published; one or more sources failed." >&2
+          exit 1
