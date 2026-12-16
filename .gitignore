@@ -43,3 +43,9 @@ next-env.d.ts
 
 # local visual QA captures (may include user-supplied references)
 /design-*.png
+
+# local backups and runtime artefacts
+*.bak*
+/out.previous/
+*.corrupt-*
+*ntfy*.json*

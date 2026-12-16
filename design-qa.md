@@ -1,5 +1,7 @@
 # Design QA
 
+> 2026-12-16 更新：以下早期紀錄（2px/min、手機雙欄 dropdown 等）已被後續改版取代，只作歷史參考。現行規格：手機單欄、節目卡按內容高度展開（最少 48px）、四欄桌面、跨午夜重疊並排顯示、同日改動截齊並標示結束時間估計。現行行為以 README 同程式碼為準。
+
 Reference: user-supplied calendar screenshot, used locally as a structural reference and not published.
 
 Target layout:

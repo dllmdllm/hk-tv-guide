@@ -4,16 +4,16 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
 
-import { channels, checkCoverage, fetchTVB, fetchHOY, fetchRTHK, fetchViuTV, main } from "../scripts/fetch-schedules.mjs";
+import { channels, checkCoverage, fetchText, fetchTVB, fetchHOY, fetchRTHK, fetchViuTV, main } from "../scripts/fetch-schedules.mjs";
 import { filterProgrammes, mergeSchedules, SOURCES, validateSchedules } from "../lib/schedules.mjs";
 
 const fixture = name => readFile(new URL(`./fixtures/${name}`, import.meta.url), "utf8");
 const now = new Date("2026-12-08T04:00:00Z");
 const warn = () => {};
 
-test("TVB estimates both next-start and terminal ends, leaving equal starts for validation", async () => {
+test("TVB only marks the terminal end estimated, leaving equal starts for validation", async () => {
   const rows = (await fetchTVB(() => fixture("tvb.json"))).filter(row => row.channelId === "tvb-81");
-  assert.ok(rows.every(row => row.endEstimated));
+  assert.deepEqual(rows.map(row => !!row.endEstimated), [false, false, false, true]);
   assert.equal(rows[0].end, rows[1].start);
   assert.equal(rows[1].end, rows[1].start);
   assert.equal(Date.parse(rows[3].end) - Date.parse(rows[3].start), 60_000);
@@ -26,6 +26,7 @@ test("HOY parses explicit XML times, including cross-midnight and zero-duration 
     : fixture("hoy.xml"));
   assert.equal(rows[0].end, "2026-12-09T00:30:00+08:00");
   assert.equal(rows[1].start, rows[1].end);
+  assert.equal(rows[2].title, "007");
 });
 
 test("RTHK midnight-only full day, placeholder dedupe, estimated end and equal daytime rejection", async () => {
@@ -47,10 +48,40 @@ test("ViuTV uses supplied English title when Chinese title is empty", async () =
   assert.equal(rows[0].start, "2026-12-08T10:00:00.000Z");
   assert.equal(rows[0].end, "2026-12-08T10:30:00.000Z");
   assert.equal(rows[1].start, rows[1].end);
+  assert.equal(rows[2].title, "尾項節目");
+  assert.equal(rows[2].endEstimated, true);
+  assert.equal(Date.parse(rows[2].end) - Date.parse(rows[2].start), 30 * 60_000);
 });
 
-test("invalid source JSON rejects with a parse error", async () => {
-  await assert.rejects(fetchTVB(async () => "{"), SyntaxError);
+test("invalid source JSON is isolated per channel and reported", async () => {
+  const rows = await fetchTVB(async () => "{");
+  assert.equal(rows.length, 0);
+  assert.equal(rows.errors.length, 4);
+});
+
+test("one failing channel does not discard the rest of the operator", async () => {
+  const rows = await fetchTVB(url => url.includes("network_code=J")
+    ? Promise.reject(new Error("fixture channel outage"))
+    : fixture("tvb.json"));
+  assert.ok(rows.length > 0);
+  assert.ok(rows.every(row => row.channelId !== "tvb-81"));
+  assert.match(rows.errors[0], /tvb-81/);
+});
+
+test("fetchText retries with backoff before succeeding", async () => {
+  const original = globalThis.fetch;
+  let attempts = 0;
+  globalThis.fetch = async () => {
+    attempts += 1;
+    if (attempts < 3) throw new Error("fixture network error");
+    return { ok: true, text: async () => "ok" };
+  };
+  try {
+    assert.equal(await fetchText("https://example.invalid/"), "ok");
+    assert.equal(attempts, 3);
+  } finally {
+    globalThis.fetch = original;
+  }
 });
 
 const programme = (channelId, start, end) => ({ id: `${channelId}-${start}`, channelId, title: "節目", start, end });
@@ -92,7 +123,7 @@ for (const mode of ["normal", "partial", "failed"]) {
     const dataDir = await mkdtemp(path.join(tmpdir(), "hktv-test-"));
     t.after(() => rm(dataDir, { recursive: true, force: true }));
     const sources = Object.fromEntries(SOURCES.map(name => [name, mode === "failed" || (mode === "partial" && name === "HOY") ? fail : success(name)]));
-    assert.equal(await main({ dataDir, sources, now }), mode === "normal" ? 0 : 1);
+    assert.equal(await main({ dataDir, sources, now }), mode === "normal" ? 0 : mode === "partial" ? 2 : 1);
     if (mode === "failed") return assert.deepEqual(await readdir(dataDir), []);
     const index = JSON.parse(await readFile(path.join(dataDir, "index.json"), "utf8"));
     assert.equal(index.dates.length, 2);
@@ -110,13 +141,14 @@ test("readable archives and fresh data survive corrupt JSON, only dated archives
   await writeFile(path.join(dataDir, "2026-07-01.json"), "{}");
   await writeFile(path.join(dataDir, "hold.json"), "{}");
   const sources = Object.fromEntries(SOURCES.map(name => [name, success(name)]));
-  const progressFile = path.join(dataDir, "progress.md");
-  assert.equal(await main({ dataDir, sources, now, progressFile }), 1);
-  assert.match(await readFile(progressFile, "utf8"), /1 個日期檔，共 2 bytes/);
+  assert.equal(await main({ dataDir, sources, now }), 2);
   const files = await readdir(dataDir);
   assert.ok(files.includes("hold.json"));
   assert.ok(!files.includes("2026-07-01.json"));
+  assert.ok(files.some(file => file.startsWith("2026-12-08.json.corrupt-")));
   assert.ok(!files.some(file => file.endsWith(".tmp")));
+  // Quarantined corrupt archive is not re-reported on the next run.
+  assert.equal(await main({ dataDir, sources, now }), 0);
   const day = JSON.parse(await readFile(path.join(dataDir, "2026-12-08.json"), "utf8"));
   assert.equal(day.programmes.length, 14);
 });

@@ -4,7 +4,8 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { CalendarBlank, CaretLeft, CaretRight, Clock, MagnifyingGlass } from "@phosphor-icons/react";
 
 import { createChannelLanes, createTimelineLayout, programmeScrollTop } from "../lib/timeline.mjs";
-import { createLatestRequest, initialChannels, liveProgramme, selectChannelSlot } from "../lib/client.mjs";
+import { createLatestRequest, dayShort, displayDate, initialChannels, isValidDateString, liveProgramme, minutesSinceHktMidnight, programmeMeta, selectChannelSlot } from "../lib/client.mjs";
+import { channels as sharedChannels, hktDate } from "../lib/channels.mjs";
 
 type Channel = {
   id: string;
@@ -36,47 +37,12 @@ type DaySchedule = {
 
 type ScheduleIndex = { updatedAt: string; dates: string[] };
 
-const fallbackChannels: Channel[] = [
-  ...[31, 32, 33, 34, 35].map((number) => ({ id: `rthk-${number}`, number, name: `港台電視 ${number}`, operator: "港台" as const, accent: "#31c48d", sourceUrl: `https://www.rthk.hk/timetable/tv${number}` })),
-  ...[76, 77, 78].map((number) => ({ id: `hoy-${number}`, number, name: `HOY ${number}`, operator: "HOY" as const, accent: "#ff9f43", sourceUrl: "https://hoy.tv/live" })),
-  { id: "tvb-81", number: 81, name: "翡翠台", operator: "TVB", accent: "#36a3ff", sourceUrl: "https://programme.tvb.com/" },
-  { id: "tvb-82", number: 82, name: "TVB Plus", operator: "TVB", accent: "#36a3ff", sourceUrl: "https://programme.tvb.com/" },
-  { id: "tvb-83", number: 83, name: "無綫新聞台", operator: "TVB", accent: "#36a3ff", sourceUrl: "https://programme.tvb.com/" },
-  { id: "tvb-84", number: 84, name: "明珠台", operator: "TVB", accent: "#36a3ff", sourceUrl: "https://programme.tvb.com/" },
-  { id: "viu-96", number: 96, name: "ViuTVsix", operator: "ViuTV", accent: "#ffd84d", sourceUrl: "https://viu.tv/epg" },
-  { id: "viu-99", number: 99, name: "ViuTV", operator: "ViuTV", accent: "#ffd84d", sourceUrl: "https://viu.tv/epg" },
-];
+const fallbackChannels = sharedChannels as Channel[];
 
 const hourMarks = Array.from({ length: 25 }, (_, hour) => hour);
 const halfHourMarks = Array.from({ length: 48 }, (_, halfHour) => halfHour);
 const priorityChannelIds = ["rthk-31", "hoy-77", "tvb-81", "viu-99"];
 
-
-function hktDate(date = new Date()) {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Hong_Kong", year: "numeric", month: "2-digit", day: "2-digit" }).format(date);
-}
-
-function displayDate(date: string, today: string) {
-  const value = new Date(`${date}T12:00:00+08:00`);
-  const label = new Intl.DateTimeFormat("zh-HK", { timeZone: "Asia/Hong_Kong", month: "long", day: "numeric", weekday: "long" }).format(value);
-  return date === today ? `今日 · ${label}` : label;
-}
-
-function dayShort(date: string) {
-  return new Intl.DateTimeFormat("zh-HK", { timeZone: "Asia/Hong_Kong", weekday: "short" }).format(new Date(`${date}T12:00:00+08:00`));
-}
-
-function time(value: string) {
-  return new Intl.DateTimeFormat("zh-HK", { timeZone: "Asia/Hong_Kong", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(value));
-}
-
-function duration(start: string, end: string) {
-  return Math.max(1, Math.round((new Date(end).getTime() - new Date(start).getTime()) / 60000));
-}
-
-function programmeMeta(programme: Programme) {
-  return `${time(programme.start)}-${time(programme.end)} (${duration(programme.start, programme.end)}分鐘)`;
-}
 
 function ProgrammeContent({ programme, live = false }: { programme: Programme; live?: boolean }) {
   return <div className="programme-content">
@@ -109,6 +75,7 @@ export function TvGuide({ initialDate }: { initialDate: string }) {
   const [query, setQuery] = useState("");
   const [loadError, setLoadError] = useState({ date: "", message: "" });
   const [now, setNow] = useState(0);
+  const [clockReady, setClockReady] = useState(false);
   const today = now ? hktDate(new Date(now)) : initialDate;
   const lastToday = useRef(initialDate);
   const [columnCount, setColumnCount] = useState(4);
@@ -143,6 +110,7 @@ export function TvGuide({ initialDate }: { initialDate: string }) {
         setRetry(value => value + 1);
       }
       setNow(clock);
+      setClockReady(true);
     };
     update();
     const timer = window.setInterval(update, 30_000);
@@ -162,6 +130,7 @@ export function TvGuide({ initialDate }: { initialDate: string }) {
   }, []);
 
   useEffect(() => {
+    if (!clockReady) return;
     const controller = new AbortController();
     fetch("data/index.json", { cache: "no-store", signal: controller.signal })
       .then((response) => { if (!response.ok) throw new Error("未能讀取日期索引"); return response.json(); })
@@ -173,9 +142,10 @@ export function TvGuide({ initialDate }: { initialDate: string }) {
       })
       .catch(() => { if (!controller.signal.aborted) setIndexError("日期索引未能載入，請重試。"); });
     return () => controller.abort();
-  }, [retry]);
+  }, [clockReady, retry]);
 
   useEffect(() => {
+    if (!clockReady) return;
     const pending = request.current();
     queueMicrotask(() => {
       if (pending.isCurrent()) { setLoadError({ date: "", message: "" }); setSchedule(null); }
@@ -190,7 +160,7 @@ export function TvGuide({ initialDate }: { initialDate: string }) {
       })
       .catch(() => { if (pending.isCurrent()) setLoadError({ date: selectedDate, message: "呢一日節目資料未能載入，請重試。" }); });
     return pending.cancel;
-  }, [selectedDate, retry]);
+  }, [clockReady, selectedDate, retry]);
 
   const dates = useMemo(() => index?.dates ?? [], [index]);
   const loading = schedule?.date !== selectedDate && loadError.date !== selectedDate;
@@ -216,24 +186,23 @@ export function TvGuide({ initialDate }: { initialDate: string }) {
       })
       .map(({ channel }) => channel);
   }, [channels]);
-  const availableChannels = orderedChannels;
   const displayChannels = useMemo(() => {
     const selected: Channel[] = [];
     const used = new Set<string>();
     (columnCount === 1 && jumpTargetId ? [jumpTargetId] : selectedChannelIds.slice(0, columnCount)).forEach((channelId) => {
-      const channel = availableChannels.find((item) => item.id === channelId);
+      const channel = orderedChannels.find((item) => item.id === channelId);
       if (channel && !used.has(channel.id)) {
         selected.push(channel);
         used.add(channel.id);
       }
     });
-    availableChannels.forEach((channel) => {
+    orderedChannels.forEach((channel) => {
       if (selected.length >= columnCount || used.has(channel.id)) return;
       selected.push(channel);
       used.add(channel.id);
     });
     return selected;
-  }, [availableChannels, columnCount, jumpTargetId, selectedChannelIds]);
+  }, [orderedChannels, columnCount, jumpTargetId, selectedChannelIds]);
 
   const activeChannelIds = useMemo(() => displayChannels.map((channel) => channel.id), [displayChannels]);
   const handleChannelSlotChange = useCallback((slot: number, channelId: string) => {
@@ -288,9 +257,7 @@ export function TvGuide({ initialDate }: { initialDate: string }) {
 
   const allVisibleProgrammes = useMemo(() => Array.from(programmesByChannel.values()).flat(), [programmesByChannel]);
   const liveCount = allVisibleProgrammes.filter((programme) => isLive(programme, selectedDate, now)).length;
-  const nowMinutes = selectedDate === hktDate() && now
-    ? (new Date(now).toLocaleString("en-US", { timeZone: "Asia/Hong_Kong", hour12: false, hour: "2-digit", minute: "2-digit" }).split(":").map(Number).reduce((hours, minutes) => hours * 60 + minutes))
-    : null;
+  const nowMinutes = selectedDate === hktDate() && now ? minutesSinceHktMidnight(now) : null;
 
   const targetChannelId = jumpTargetId || displayChannels[0]?.id;
   const jumpKey = `${selectedDate}:${targetChannelId}:${jumpSequence}`;
@@ -355,7 +322,7 @@ export function TvGuide({ initialDate }: { initialDate: string }) {
         <div className="date-title"><span>{selectedDate}</span><strong>{displayDate(selectedDate, today)}</strong></div>
         <button className="icon-button" onClick={() => moveDate(1)} disabled={currentIndex < 0 || currentIndex >= dates.length - 1} aria-label="後一日"><CaretRight size={20} weight="bold" /></button>
         <button className="today-button" onClick={() => dates.includes(hktDate()) && setSelectedDate(hktDate())}><CalendarBlank size={18} weight="bold" />返今日</button>
-        <label className="date-input-wrap"><CalendarBlank size={17} /><input className="date-input" type="date" value={selectedDate} min={dates[0]} max={dates.at(-1)} onChange={(event) => setSelectedDate(event.target.value)} aria-label="揀日期" /></label>
+        <label className="date-input-wrap"><CalendarBlank size={17} /><input className="date-input" type="date" required value={selectedDate} min={dates[0]} max={dates.at(-1)} onChange={(event) => { if (isValidDateString(event.target.value)) setSelectedDate(event.target.value); }} aria-label="揀日期" /></label>
       </section>
 
       <section className="week-strip" aria-label="可選日期">
@@ -372,22 +339,22 @@ export function TvGuide({ initialDate }: { initialDate: string }) {
       </section>
 
       <section className="guide-section" aria-label={`${selectedDate} 電視節目表`}>
-        <div className="guide-summary"><div><p className="eyebrow">00:00 — 23:59</p><h2>全日節目表</h2></div><span>顯示 {displayChannels.length} / {availableChannels.length} 個台 · {allVisibleProgrammes.length} 個節目</span></div>
+        <div className="guide-summary"><div><p className="eyebrow">00:00 — 23:59</p><h2>全日節目表</h2></div><span>顯示 {displayChannels.length} / {orderedChannels.length} 個台 · {allVisibleProgrammes.length} 個節目</span></div>
 
         {loading && <div className="state-card"><span className="loader" />正在整理節目表…</div>}
         {!loading && error && <div className="state-card error"><strong>未有資料</strong><span>{error}</span><button className="today-button" onClick={() => setRetry(value => value + 1)}>重試</button></div>}
         {!loading && !error && (
           <>
             {(sourceWarnings.length > 0 || unknownFreshness) && <p className="data-warning" role="status">{unknownFreshness ? "資料來源更新狀態未確認。" : `${sourceWarnings.join("、")}：部分時段資料缺漏、更新失敗、過期或來源更新時間未確認。`} 空白時段不代表停播，請查看官方節目表。</p>}
-            {!hasCurrent && <p className="data-warning">{availableChannels.find(channel => channel.id === targetChannelId)?.name ?? "所選頻道"}：所選日期未有正在播放節目資料，保留目前位置。</p>}
+            {!hasCurrent && <p className="data-warning">{orderedChannels.find(channel => channel.id === targetChannelId)?.name ?? "所選頻道"}：所選日期未有正在播放節目資料，保留目前位置。</p>}
             <div className="channel-pickers" aria-label="選擇顯示電視台" style={{ "--channel-count": Math.max(displayChannels.length, 1) } as React.CSSProperties}>
-              {Array.from({ length: Math.min(columnCount, Math.max(availableChannels.length, 1)) }, (_, slot) => {
-                const selectedId = displayChannels[slot]?.id ?? availableChannels[slot]?.id ?? "";
+              {Array.from({ length: Math.min(columnCount, Math.max(orderedChannels.length, 1)) }, (_, slot) => {
+                const selectedId = displayChannels[slot]?.id ?? orderedChannels[slot]?.id ?? "";
                 return (
                   <label key={slot}>
                     <span>第 {slot + 1} 欄</span>
                     <select value={selectedId} onChange={(event) => handleChannelSlotChange(slot, event.target.value)}>
-                      {availableChannels.map((channel) => (
+                      {orderedChannels.map((channel) => (
                         <option key={channel.id} value={channel.id}>
                           {channel.number} · {channel.name}
                         </option>
@@ -397,7 +364,7 @@ export function TvGuide({ initialDate }: { initialDate: string }) {
                 );
               })}
             </div>
-            <p className="timeline-note">節目按文字內容展開；同一橫線代表同一時間。來源時間重疊時並排顯示。</p>
+            <p className="timeline-note">節目按文字內容展開；同一橫線代表同一時間。跨午夜重疊並排顯示；同日改動以較後開播時間截齊，結束時間標示為估計。</p>
             <div className="epg-viewport" ref={gridRef} onWheel={cancelJumpAnchor} onTouchStart={cancelJumpAnchor} onPointerDown={cancelJumpAnchor} onKeyDown={(event) => { if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) cancelJumpAnchor(); }}>
               <div className="epg-canvas" style={{ "--channel-count": Math.max(displayChannels.length, 1) } as React.CSSProperties}>
                 <div className="epg-corner">時間</div>
@@ -443,7 +410,7 @@ export function TvGuide({ initialDate }: { initialDate: string }) {
                       </div>
                     </div>
                   ))}
-                  {nowMinutes !== null && <div className="now-line" style={{ top: timeline.minuteToY(nowMinutes) }}><span>而家 {time(new Date(now).toISOString())}</span></div>}
+                  {nowMinutes !== null && <div className="now-line" style={{ top: timeline.minuteToY(nowMinutes) }}><span>而家 {String(Math.floor(nowMinutes / 60)).padStart(2, "0")}:{String(nowMinutes % 60).padStart(2, "0")}</span></div>}
                 </div>
               </div>
             </div>

@@ -1,32 +1,20 @@
 import { load } from "cheerio";
 import { XMLParser } from "fast-xml-parser";
-import { mkdir, readdir, readFile, appendFile, open, rename, rm, stat } from "node:fs/promises";
+import { mkdir, readdir, readFile, open, rename, rm, stat } from "node:fs/promises";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { pathToFileURL } from "node:url";
 import process from "node:process";
 
 import { filterProgrammes, mergeSchedules, overlappingDates, validateSchedules } from "../lib/schedules.mjs";
+import { channels, hktDate } from "../lib/channels.mjs";
+
+export { channels };
 
 const ROOT = process.cwd();
 const DATA_DIR = path.join(ROOT, "public", "data");
 const TZ_SUFFIX = "+08:00";
-const parser = new XMLParser({ ignoreAttributes: false, trimValues: true });
-
-export const channels = [
-  ...[31, 32, 33, 34, 35].map((number) => ({ id: `rthk-${number}`, number, name: `港台電視 ${number}`, operator: "港台", accent: "#31c48d", sourceUrl: `https://www.rthk.hk/timetable/tv${number}` })),
-  ...[76, 77, 78].map((number) => ({ id: `hoy-${number}`, number, name: `HOY ${number}`, operator: "HOY", accent: "#ff9f43", sourceUrl: "https://hoy.tv/live" })),
-  { id: "tvb-81", number: 81, name: "翡翠台", operator: "TVB", accent: "#36a3ff", sourceUrl: "https://programme.tvb.com/" },
-  { id: "tvb-82", number: 82, name: "TVB Plus", operator: "TVB", accent: "#36a3ff", sourceUrl: "https://programme.tvb.com/" },
-  { id: "tvb-83", number: 83, name: "無綫新聞台", operator: "TVB", accent: "#36a3ff", sourceUrl: "https://programme.tvb.com/" },
-  { id: "tvb-84", number: 84, name: "明珠台", operator: "TVB", accent: "#36a3ff", sourceUrl: "https://programme.tvb.com/" },
-  { id: "viu-96", number: 96, name: "ViuTVsix", operator: "ViuTV", accent: "#ffd84d", sourceUrl: "https://viu.tv/epg" },
-  { id: "viu-99", number: 99, name: "ViuTV", operator: "ViuTV", accent: "#ffd84d", sourceUrl: "https://viu.tv/epg" },
-];
-
-function hktDate(date = new Date()) {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Hong_Kong", year: "numeric", month: "2-digit", day: "2-digit" }).format(date);
-}
+const parser = new XMLParser({ ignoreAttributes: false, trimValues: true, parseTagValue: false });
 
 function shiftDate(date, days) {
   const value = new Date(`${date}T12:00:00${TZ_SUFFIX}`);
@@ -61,6 +49,11 @@ export async function fetchText(url, options = {}) {
   }
 }
 
+function withChannelErrors(result, errors) {
+  if (errors.length) result.errors = errors;
+  return result;
+}
+
 export async function fetchTVB(getText = fetchText) {
   const map = [
     { id: "tvb-81", network: "J" }, { id: "tvb-82", network: "B" },
@@ -71,36 +64,47 @@ export async function fetchTVB(getText = fetchText) {
   const to = compactDate(shiftDate(today, 7));
   const headers = { origin: "https://www.mytvsuper.com", referer: "https://www.mytvsuper.com/" };
   const result = [];
+  const errors = [];
 
   for (const channel of map) {
-    const url = `https://content-api.mytvsuper.com/v1/epg?epg_platform=web&country_code=HK&network_code=${channel.network}&from=${from}&to=${to}`;
-    const payload = JSON.parse(await getText(url, { headers }));
-    const items = payload.flatMap((group) => list(group.item)).flatMap((day) => list(day.epg));
-    items.forEach((item, index) => {
-      const next = items[index + 1];
-      const start = iso(item.start_datetime);
-      const end = next?.start_datetime ? iso(next.start_datetime) : estimatedTime(start, 60_000);
-      result.push({
-        id: `${channel.id}-${new Date(start).getTime()}`,
-        channelId: channel.id,
-        title: clean(item.programme_title_tc),
-        start,
-        end,
-        endEstimated: true,
-        description: clean(item.episode_synopsis_tc),
-        source: "TVB",
+    try {
+      const url = `https://content-api.mytvsuper.com/v1/epg?epg_platform=web&country_code=HK&network_code=${channel.network}&from=${from}&to=${to}`;
+      const payload = JSON.parse(await getText(url, { headers }));
+      const items = payload.flatMap((group) => list(group.item)).flatMap((day) => list(day.epg))
+        .filter((item) => Number.isFinite(Date.parse(iso(item.start_datetime))))
+        .sort((a, b) => Date.parse(iso(a.start_datetime)) - Date.parse(iso(b.start_datetime)));
+      items.forEach((item, index) => {
+        const next = items[index + 1];
+        const start = iso(item.start_datetime);
+        const end = next ? iso(next.start_datetime) : estimatedTime(start, 60_000);
+        result.push({
+          id: `${channel.id}-${new Date(start).getTime()}`,
+          channelId: channel.id,
+          title: clean(item.programme_title_tc),
+          start,
+          end,
+          // Chaining to the next official start is normal EPG behaviour;
+          // only the terminal item has a genuinely estimated end (M-03).
+          ...(!next ? { endEstimated: true } : {}),
+          description: clean(item.episode_synopsis_tc),
+          source: "TVB",
+        });
       });
-    });
+    } catch (error) {
+      errors.push(`${channel.id}: ${error.message}`);
+    }
   }
-  return result;
+  return withChannelErrors(result, errors);
 }
 
 export async function fetchHOY(getText = fetchText) {
   const channelPayload = JSON.parse(await getText("https://api2.hoy.tv/api/v3/a/channel"));
   const result = [];
+  const errors = [];
   for (const rawChannel of list(channelPayload.data)) {
     const number = Number(rawChannel.videos?.id);
     if (![76, 77, 78].includes(number) || !rawChannel.epg) continue;
+    try {
     const xml = parser.parse(await getText(rawChannel.epg));
     const items = list(xml.ProgramGuide?.Channel).flatMap((channel) => list(channel.EpgItem));
     for (const item of items) {
@@ -116,13 +120,18 @@ export async function fetchHOY(getText = fetchText) {
         source: "HOY",
       });
     }
+    } catch (error) {
+      errors.push(`hoy-${number}: ${error.message}`);
+    }
   }
-  return result;
+  return withChannelErrors(result, errors);
 }
 
 export async function fetchRTHK(getText = fetchText) {
   const result = [];
+  const errors = [];
   for (const number of [31, 32, 33, 34, 35]) {
+    try {
     const html = await getText(`https://www.rthk.hk/timetable/tv${number}`);
     const $ = load(html);
     $(".slideBlock[date]").each((_, dayBlock) => {
@@ -150,20 +159,24 @@ export async function fetchRTHK(getText = fetchText) {
         });
       });
     });
+    } catch (error) {
+      errors.push(`rthk-${number}: ${error.message}`);
+    }
   }
   const byChannel = new Map();
-  return result.sort((a, b) => Date.parse(a.start) - Date.parse(b.start)).filter(entry => {
+  return withChannelErrors(result.sort((a, b) => Date.parse(a.start) - Date.parse(b.start)).filter(entry => {
     const previous = byChannel.get(entry.channelId);
     if (previous && entry.start.slice(11, 16) === "00:00" &&
         Date.parse(entry.end) > Date.parse(entry.start) && Date.parse(previous.start) < Date.parse(entry.start) &&
         previous.start.slice(0, 10) !== entry.start.slice(0, 10) && previous.end === entry.end) return false;
     byChannel.set(entry.channelId, entry);
     return true;
-  });
+  }), errors);
 }
 
 export function extractJsonObjects(text) {
   const objects = [];
+  let skipped = 0;
   const stack = [];
   let inString = false;
   let escaped = false;
@@ -180,15 +193,17 @@ export function extractJsonObjects(text) {
     else if (character === "{") stack.push(index);
     else if (character === "}" && stack.length) {
       const start = stack.pop();
-      try { objects.push(JSON.parse(text.slice(start, index + 1))); } catch {}
+      try { objects.push(JSON.parse(text.slice(start, index + 1))); } catch { skipped += 1; }
     }
   }
+  if (skipped) console.warn(`extractJsonObjects: ${skipped} 個 JSON 物件無法解析，已略過`);
   return objects;
 }
 
 export function extractNextFlightData(html) {
   const $ = load(html);
   const chunks = [];
+  let skipped = 0;
   $("script").each((_, script) => {
     const content = $(script).html() || "";
     const marker = content.indexOf("self.__next_f.push(");
@@ -199,23 +214,27 @@ export function extractNextFlightData(html) {
     try {
       const payload = JSON.parse(content.slice(start, end + 1));
       if (typeof payload[1] === "string") chunks.push(payload[1]);
-    } catch {}
+    } catch { skipped += 1; }
   });
+  if (skipped) console.warn(`extractNextFlightData: ${skipped} 個 self.__next_f.push chunk 無法解析，已略過`);
   return chunks.join("");
 }
 
 export async function fetchViuTV(getText = fetchText) {
   const result = [];
+  const errors = [];
   for (const slug of ["99", "96"]) {
+    try {
     const html = await getText(`https://viu.tv/epg/${slug}`);
     const flightData = extractNextFlightData(html);
+    const channelItems = [];
     for (const item of extractJsonObjects(flightData)) {
       const number = Number(item.channelId);
       if (number !== Number(slug) || !("start" in item || "end" in item)) continue;
       const start = epochTime(item.start);
       const title = clean(item.zh_HK?.program_title) || clean(item.en_HK?.program_title) || clean(item.program_title);
       const episode = clean(item.zh_HK?.episode_name) || clean(item.en_HK?.episode_name);
-      result.push({
+      channelItems.push({
         id: `viu-${number}-${item.start}`,
         channelId: `viu-${number}`,
         title: clean(episode && episode !== "NA" ? `${title}｜${episode}` : title),
@@ -225,8 +244,20 @@ export async function fetchViuTV(getText = fetchText) {
         source: "ViuTV",
       });
     }
+    // The terminal programme per channel has no official end; keep it with
+    // an estimated end instead of dropping it as invalid (M-03).
+    channelItems.sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
+    const terminal = channelItems.at(-1);
+    if (terminal && !terminal.end && Number.isFinite(Date.parse(terminal.start))) {
+      terminal.end = estimatedTime(terminal.start, 30 * 60_000);
+      terminal.endEstimated = true;
+    }
+    result.push(...channelItems);
+    } catch (error) {
+      errors.push(`viu-${slug}: ${error.message}`);
+    }
   }
-  return result;
+  return withChannelErrors(result, errors);
 }
 
 function epochTime(value) {
@@ -280,7 +311,7 @@ export function checkCoverage(items, sourceChannels, dates, archives) {
   }));
 }
 
-export async function main({ dataDir = DATA_DIR, sources = fetchers, now = new Date(), progressFile = process.env.HKTV_ARCHIVE_PROGRESS } = {}) {
+export async function main({ dataDir = DATA_DIR, sources = fetchers, now = new Date() } = {}) {
   await mkdir(dataDir, { recursive: true });
   const checkedAt = now.toISOString();
   const today = hktDate(now);
@@ -296,14 +327,26 @@ export async function main({ dataDir = DATA_DIR, sources = fetchers, now = new D
       if (archive?.date !== name.slice(0, 10) || !Array.isArray(archive.programmes)) throw new Error("未符合 archive 格式");
       return archive;
     } catch (error) {
-      archiveErrors.push(`${name}: ${error.message}`);
+      // Quarantine the corrupt file out of the archive pattern so it is
+      // neither silently overwritten nor re-reported on every run (M-06).
+      const quarantine = `${name}.corrupt-${checkedAt.replaceAll(":", "").replaceAll(".", "")}`;
+      try {
+        await rename(path.join(dataDir, name), path.join(dataDir, quarantine));
+        archiveErrors.push(`${name}: ${error.message}（已隔離為 ${quarantine}，待人工復原）`);
+      } catch (renameError) {
+        archiveErrors.push(`${name}: ${error.message}（隔離失敗：${renameError.message}）`);
+      }
       return null;
     }
   }))).filter(Boolean);
   const warn = message => console.warn(`[${new Date().toISOString()}] ${message}`);
   const results = Object.fromEntries(await Promise.all(Object.entries(sources).map(async ([name, fetcher]) => {
     try {
-      const result = filterProgrammes(name, await fetcher(), channels, warn);
+      const fetched = await fetcher();
+      const result = filterProgrammes(name, fetched, channels, warn);
+      if (fetched.errors?.length) {
+        result.error = [result.error, ...fetched.errors].filter(Boolean).join("; ");
+      }
       if (!result.error) {
         const coverage = checkCoverage(result.items, channels.filter(channel => channel.operator === name), dates, archives);
         if (coverage.length) result.error = coverage.join("; ");
@@ -329,17 +372,22 @@ export async function main({ dataDir = DATA_DIR, sources = fetchers, now = new D
     }
   }
   validateSchedules(schedules);
-  for (const schedule of schedules) await writeJsonAtomic(path.join(dataDir, `${schedule.date}.json`), schedule);
+  const existingByDate = new Map(archives.map(archive => [archive.date, archive]));
+  const substantive = value => JSON.stringify({ ...value, checkedAt: null });
+  for (const schedule of schedules) {
+    const existing = existingByDate.get(schedule.date);
+    if (existing && substantive(existing) === substantive(schedule)) continue;
+    await writeJsonAtomic(path.join(dataDir, `${schedule.date}.json`), schedule);
+  }
   await writeJsonAtomic(path.join(dataDir, "index.json"), { updatedAt: checkedAt, dates: schedules.map(schedule => schedule.date), errors });
   if (expired.length) {
     const sizes = await Promise.all(expired.map(name => stat(path.join(dataDir, name))));
     const message = `[${checkedAt}] archive 保留 90 日，將刪除 ${expired.length} 個日期檔，共 ${sizes.reduce((total, file) => total + file.size, 0)} bytes`;
-    if (progressFile) await appendFile(progressFile, `- ${message}\n`);
     console.log(message);
     for (const name of expired) await rm(path.join(dataDir, name));
   }
   if (errors.length) warn(`Partial update: ${errors.join("; ")}`);
-  return errors.length ? 1 : 0;
+  return errors.length ? 2 : 0;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

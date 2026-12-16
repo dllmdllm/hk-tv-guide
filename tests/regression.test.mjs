@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mergeSchedules, overlappingDates, validateSchedules } from '../lib/schedules.mjs';
-import { createLatestRequest, initialChannels, liveProgramme } from '../lib/client.mjs';
+import { createLatestRequest, dayShort, displayDate, initialChannels, isValidDateString, liveProgramme, minutesSinceHktMidnight, programmeMeta } from '../lib/client.mjs';
 const channels = [{id:'tvb-81',operator:'TVB'}, {id:'viu-99',operator:'ViuTV'}];
 const item = (channelId, start, end, title='Programme') => ({ id:`${channelId}-${Date.parse(start)}`, channelId, title, start, end });
 const old = item('viu-99','2026-10-10T23:30:00+08:00','2026-10-11T01:00:00+08:00');
@@ -87,4 +87,29 @@ test('source midnight conflicts are preserved and flagged incomplete',()=>{
   validateSchedules(result);
   assert.equal(result[1].programmes.length,2);
   assert.equal(result[1].sourceStatus.ViuTV.complete,false);
+});
+
+test('date helpers never throw on cleared or invalid input',()=>{
+  assert.equal(isValidDateString('2026-12-16'),true);
+  assert.equal(isValidDateString(''),false);
+  assert.equal(isValidDateString('2026-02-30'),false);
+  assert.match(displayDate('','2026-12-16'),/今日/);
+  assert.equal(dayShort(''), '—');
+  assert.equal(minutesSinceHktMidnight(Date.parse('2026-12-16T00:05:00+08:00')),5);
+  assert.match(programmeMeta({start:'2026-12-16T10:00:00+08:00',end:'2026-12-16T10:30:00+08:00',endEstimated:true}),/結束時間估計/);
+});
+test('current source error does not pollute historical archives',()=>{
+  const historical={date:'2026-12-01',channels,programmes:[item('viu-99','2026-12-01T00:00:00+08:00','2026-12-02T00:00:00+08:00')],
+    sourceStatus:{ViuTV:{error:null}}};
+  const merged=mergeSchedules([historical],{ViuTV:{error:'outage'}},channels,'2026-12-16T04:00:00Z',()=>{});
+  assert.equal(merged.find(s=>s.date==='2026-12-01').sourceStatus.ViuTV.error,null);
+});
+test('estimated end makes a channel incomplete and stale fragments are cleaned',()=>{
+  const estimated={...item('viu-99','2026-12-16T00:00:00+08:00','2026-12-17T00:00:00+08:00'),endEstimated:true};
+  const [day]=mergeSchedules([],{ViuTV:{items:[estimated]}},channels,'2026-12-16T04:00:00Z',()=>{});
+  assert.equal(day.sourceStatus.ViuTV.complete,false);
+  const stale={...item('viu-99','2026-12-16T09:55:00+08:00','2026-12-16T10:10:00+08:00','Stale'),fetchedAt:'2026-12-15T00:00:00Z'};
+  const fresh=item('viu-99','2026-12-16T10:00:00+08:00','2026-12-16T11:00:00+08:00','Fresh');
+  const merged=mergeSchedules([{date:'2026-12-16',channels,programmes:[stale]}],{ViuTV:{items:[fresh]}},channels,'2026-12-16T04:00:00Z',()=>{});
+  assert.deepEqual(merged[0].programmes.map(p=>p.title),['Fresh']);
 });
