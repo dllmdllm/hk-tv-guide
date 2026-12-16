@@ -22,7 +22,7 @@ fi
 
 stage=$(mktemp -d "$repo/../.hktv-build.XXXXXX")
 trap 'rm -rf -- "$stage"' EXIT
-cp -a app lib public tests next.config.ts package.json package-lock.json postcss.config.mjs tsconfig.json "$stage/"
+cp -a app lib public scripts tests next.config.ts package.json package-lock.json postcss.config.mjs tsconfig.json "$stage/"
 cp -al node_modules "$stage/"
 (cd "$stage" && node --test tests/*.test.mjs)
 (cd "$stage" && npm run build)
