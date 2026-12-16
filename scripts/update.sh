@@ -15,16 +15,16 @@ npm run fetch-data || fetch_status=$?
 # fetch-data exit codes: 0 = clean, 2 = partial update (new data written,
 # publish then alert), 1 = all sources failed / nothing written. On 1 keep
 # the live export and out.previous untouched instead of rebuilding (M-07).
-if [ "$fetch_status" -eq 1 ]; then
-  echo "[$(date -Is)] fetch failed with no new data; keeping existing export" >&2
-  exit 1
+if [ "$fetch_status" -ne 0 ] && [ "$fetch_status" -ne 2 ]; then
+  echo "[$(date -Is)] fetch failed (exit $fetch_status) with no new data; keeping existing export" >&2
+  exit "$fetch_status"
 fi
 
 stage=$(mktemp -d "$repo/../.hktv-build.XXXXXX")
 trap 'rm -rf -- "$stage"' EXIT
 cp -a app lib public scripts tests next.config.ts package.json package-lock.json postcss.config.mjs tsconfig.json "$stage/"
 cp -al node_modules "$stage/"
-(cd "$stage" && node --test tests/*.test.mjs)
+(cd "$stage" && HKTV_REQUIRE_TODAY=1 node --test tests/*.test.mjs)
 (cd "$stage" && npm run build)
 test -s "$stage/out/index.html"
 test -s "$stage/out/data/index.json"

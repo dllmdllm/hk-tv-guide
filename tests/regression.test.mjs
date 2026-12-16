@@ -113,3 +113,10 @@ test('estimated end makes a channel incomplete and stale fragments are cleaned',
   const merged=mergeSchedules([{date:'2026-12-16',channels,programmes:[stale]}],{ViuTV:{items:[fresh]}},channels,'2026-12-16T04:00:00Z',()=>{});
   assert.deepEqual(merged[0].programmes.map(p=>p.title),['Fresh']);
 });
+
+test('cross-midnight programme is not deleted as a stale fragment',()=>{
+  const carry={...item('viu-99','2026-12-15T23:55:00+08:00','2026-12-16T00:30:00+08:00','Carry'),fetchedAt:'2026-12-15T00:00:00Z'};
+  const fresh=item('viu-99','2026-12-16T00:00:00+08:00','2026-12-16T01:00:00+08:00','Fresh');
+  const merged=mergeSchedules([{date:'2026-12-15',channels,programmes:[carry]}],{ViuTV:{items:[fresh]}},channels,'2026-12-16T04:00:00Z',()=>{});
+  assert.ok(merged.flatMap(s=>s.programmes).some(p=>p.title==='Carry'));
+});
